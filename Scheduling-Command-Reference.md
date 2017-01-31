@@ -98,7 +98,7 @@ Examples:
 `transformations` lists the status of transformation drivers, i.e., executing transformations.
 
 Supported options:
-- `-s`, `--status`: filter by status (e.g. 'queued, running, idle')
+- `-s`, `--status`: filter by status (e.g. 'running, idle')
 - `-f`, `--filter <regex>: filter by regular expression (e.g. '.*hive-1.*').
 
 Examples:
