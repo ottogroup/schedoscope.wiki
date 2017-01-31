@@ -216,20 +216,20 @@ When instantiating a parameterized view, one needs to pass it parameter values. 
     
 # Storage Formats
 
-The storage format Hive is supposed to use to materialize views can be specified using storedAs() and passing it a storage format.
+The storage format Hive is supposed to use to materialize views can be specified via the storedAs() clause.
 
 The following storage formats are currently supported:
 
-* `TextFile()`: This represents the TEXTFILE format. fieldTerminators etc. can be adjusted from the defaults if need be;
-* `Parquet()`: The parquet file format.
-* `Avro():` Avro. Requires an HDFS path to where the schema file is located. Note that the schema file is not parsed by Schedoscope. All Avro fields have to be specified in Schedoscope again.
-* `OptimizedRowColumnar()`: The ORC file format.
-* `RecordColumnarFile()`: The RC File file format.
-* `SequenceFile()`: The Sequence File file format.
-* `Json()`: JSON text files, using Hive native SerDe or a custom one.
-* `Csv()`: CSV/TSV text files, using Hive native SerDe or a custom one.
+* `TextFile()`: the TEXTFILE format. fieldTerminators etc. can be adjusted from the defaults if need be;
+* `Parquet()`: the parquet file format;
+* `Avro():` Avro. Requires an HDFS path to where the schema file is located. Note that the schema file is not parsed by Schedoscope. All Avro fields have to be specified as Schedoscope fields again;
+* `OptimizedRowColumnar()`: the ORC file format;
+* `RecordColumnarFile()`: the RC File file format;
+* `SequenceFile()`: the Sequence File file format;
+* `Json()`: JSON text files, using Hive's native SerDe;
+* `Csv()`: CSV/TSV text files, using Hive native SerDe.
 
-Additionally, it is possible to specify non Schedoscope contemplated storage formats by using InOutputFormat case class.
+Additionally, it is possible to specify other storage formats by using the generic `InOutputFormat` case class.
 
 Note that most storage formats offer configuration options and that storage directory location and naming can be adapted on a per-view basis. For more information see [Storage Formats](Storage Formats).
 
@@ -295,7 +295,7 @@ Additionally, schedoscope provides a way to use custom Hive SerDes, as well as s
       storedAs(TextFile(serDe = "org.apache.hadoop.hive.serde2.OpenCSVSerde", serDeProperties = Map("separatorChar"->"""\t""", "escapeChar"->"""\\""")))
     }
 
-for more detailed information, please consult [Storage-Formats chapter](Storage-Formats)
+For more information, please consult the [Storage-Formats chapter](Storage-Formats)
 
 # Comments
 
