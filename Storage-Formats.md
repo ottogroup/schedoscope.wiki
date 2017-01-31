@@ -32,8 +32,8 @@ The `TextFile` supports various optional parameters that can be used to override
 * `lineTerminator`: character to terminate the record;
 * `serDe`: custom or native SerDe;
 * `serDeProperties`: specify optional `SERDEPROPERTIES`;
-* `fullRowFormatCreateTblStmt`: for Hive versions prior to 0.13, instead of using `STORED AS TEXTFILE`, expands `CREATE TABLE` with: 
-    STORED AS INPUTFORMAT 'org.apache.hadoop.mapred.TextInputFormat' OUTPUTFORMAT 'org.apache.hadoop.hive.ql.io.IgnoreKeyTextOutputFormat'
+* `fullRowFormatCreateTblStmt`: for Hive versions prior to 0.13, instead of using `STORED AS TEXTFILE`, expands `CREATE TABLE` with 
+    `STORED AS INPUTFORMAT 'org.apache.hadoop.mapred.TextInputFormat' OUTPUTFORMAT 'org.apache.hadoop.hive.ql.io.IgnoreKeyTextOutputFormat'`
   
 
 For example, if you define a View in the following way:
@@ -46,7 +46,7 @@ For example, if you define a View in the following way:
             lineTerminator = """\n"""))
 
 
-.. Schedoscope's HiveQL will automatically add to the generated `CREATE EXTERNAL TABLE ...` statement the following clauses: 
+.. Schedoscope's HiveQL will automatically add to the generated `CREATE EXTERNAL TABLE` statement the following clauses: 
 
     [...]
     ROW FORMAT DELIMITED
@@ -123,8 +123,8 @@ View data can be stored in Avro format.
 
 Parameters:
 * `schemaPath`: path to the Avro schema file. The path is relative to the view's `avroSchemaPathPrefix`, which defaults to `/hdp/dev/global/datadictionary/schema/avro` for the `dev` environment. This prefix can be changed by setting a different `avroSchemaPathPrefixBuilder` for a view;
-* `fullRowFormatCreateTblStmt`: for Hive versions prior to 0.13, instead of using `STORED AS AVRO`, expands the `CREATE TABLE` statement with: 
-    ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.avro.AvroSerDe' STORED AS INPUTFORMAT 'org.apache.hadoop.hive.ql.io.avro.AvroContainerInputFormat' OUTPUTFORMAT 'org.apache.hadoop.hive.ql.io.avro.AvroContainerOutputFormat'
+* `fullRowFormatCreateTblStmt`: for Hive versions prior to 0.13, instead of using `STORED AS AVRO`, expands the `CREATE TABLE` statement with 
+    `ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.avro.AvroSerDe' STORED AS INPUTFORMAT 'org.apache.hadoop.hive.ql.io.avro.AvroContainerInputFormat' OUTPUTFORMAT 'org.apache.hadoop.hive.ql.io.avro.AvroContainerOutputFormat'`
 
 For example, if you define a View in the following way:
 
@@ -150,15 +150,15 @@ View data can be stored using Parquet:
     case class Parquet(fullRowFormatCreateTblStmt = false)
 
 Parameters:
-* `fullRowFormatCreateTblStmt`: for Hive versions prior to 0.13, instead of using `STORED AS PARQUET`, expands the `CREATE TABLE` statement with: 
-    ROW FORMAT SERDE 'org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe' STORED AS INPUTFORMAT 'org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat' OUTPUTFORMAT 'org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat'
+* `fullRowFormatCreateTblStmt`: for Hive versions prior to 0.13, instead of using `STORED AS PARQUET`, expands the `CREATE TABLE` statement with 
+    `ROW FORMAT SERDE 'org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe' STORED AS INPUTFORMAT 'org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat' OUTPUTFORMAT 'org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat'`
 
 
 For example, if you define a View in the following way:
 
     storedAs(Parquet())
 
-.. Schedoscope's HiveQL will automatically add to the `CREATE EXTERNAL table ...` statement the following clause: 
+.. Schedoscope's HiveQL will automatically add to the `CREATE EXTERNAL TABLE` statement the following clause: 
 
     [...]
     STORED AS PARQUET
@@ -185,15 +185,15 @@ View data can also be stored using Optimized Row Columnar format:
     case class OptimizedRowColumnar(fullRowFormatCreateTblStmt = false)
 
 Parameters:
-* `fullRowFormatCreateTblStmt`: for Hive versions prior to 0.13, instead of using `STORED AS ORC`, expands the `CREATE TABLE` statement with: 
-    ROW FORMAT SERDE 'org.apache.hadoop.hive.ql.io.orc.OrcSerde' STORED AS INPUTFORMAT 'org.apache.hadoop.hive.ql.io.orc.OrcInputFormat' OUTPUTFORMAT 'org.apache.hadoop.hive.ql.io.orc.OrcOutputFormat'
+* `fullRowFormatCreateTblStmt`: for Hive versions prior to 0.13, instead of using `STORED AS ORC`, expands the `CREATE TABLE` statement with
+    `ROW FORMAT SERDE 'org.apache.hadoop.hive.ql.io.orc.OrcSerde' STORED AS INPUTFORMAT 'org.apache.hadoop.hive.ql.io.orc.OrcInputFormat' OUTPUTFORMAT 'org.apache.hadoop.hive.ql.io.orc.OrcOutputFormat'`
 
 
 For example, if you define a View in the following way:
 
     storedAs(OptimizedRowColumnar())
 
-.. Schedoscope's HiveQL will automatically add to the `CREATE EXTERNAL table ...` statement the following clause: 
+.. Schedoscope's HiveQL will automatically add to the `CREATE EXTERNAL TABLE` statement the following clause: 
 
     [...]
     STORED AS ORC
@@ -220,8 +220,8 @@ View data can be stored using older formats, such as the Record Columnar format:
     case class RecordColumnarFile(fullRowFormatCreateTblStmt = false)
 
 Parameters:
-* `fullRowFormatCreateTblStmt`: for Hive versions prior to 0.13, instead of using `STORED AS RCFILE`, expands `CREATE TABLE` with: 
-    STORED AS INPUTFORMAT 'org.apache.hadoop.hive.ql.io.RCFileInputFormat' OUTPUTFORMAT 'org.apache.hadoop.hive.ql.io.RCFileOutputFormat'
+* `fullRowFormatCreateTblStmt`: for Hive versions prior to 0.13, instead of using `STORED AS RCFILE`, expands `CREATE TABLE` with
+    `STORED AS INPUTFORMAT 'org.apache.hadoop.hive.ql.io.RCFileInputFormat' OUTPUTFORMAT 'org.apache.hadoop.hive.ql.io.RCFileOutputFormat'`
 
 
 For example, if you define a View in the following way:
@@ -256,8 +256,8 @@ View data can be stored in JSON format:
 Parameters:
 * `serDe`: custom or native SerDe;
 * `serDeProperties`: specify optional `SERDEPROPERTIES`
-* `fullRowFormatCreateTblStmt`: for Hive versions prior to 0.13, instead of using `STORED AS TEXTFILE`, expands the `CREATE TABLE` statement to: 
-    STORED AS INPUTFORMAT 'org.apache.hadoop.mapred.TextInputFormat' OUTPUTFORMAT 'org.apache.hadoop.hive.ql.io.IgnoreKeyTextOutputFormat'
+* `fullRowFormatCreateTblStmt`: for Hive versions prior to 0.13, instead of using `STORED AS TEXTFILE`, expands the `CREATE TABLE` statement to
+    `STORED AS INPUTFORMAT 'org.apache.hadoop.mapred.TextInputFormat' OUTPUTFORMAT 'org.apache.hadoop.hive.ql.io.IgnoreKeyTextOutputFormat'`
   
 
 For example, if you define a View in the following way:
@@ -296,15 +296,15 @@ View data can also be stored in CSV / TSV format:
 Parameters:
 * `serDe`: custom or native SerDe;
 * `serDeProperties`: specify optional `SERDEPROPERTIES`;
-* `fullRowFormatCreateTblStmt`: for hive versions prior to 0.13, instead of using `STORED AS TEXTFILE`, expands `CREATE TABLE` with the clause: 
-    STORED AS INPUTFORMAT 'org.apache.hadoop.mapred.TextInputFormat' OUTPUTFORMAT 'org.apache.hadoop.hive.ql.io.IgnoreKeyTextOutputFormat'
+* `fullRowFormatCreateTblStmt`: for hive versions prior to 0.13, instead of using `STORED AS TEXTFILE`, expands `CREATE TABLE` with the clause 
+    `STORED AS INPUTFORMAT 'org.apache.hadoop.mapred.TextInputFormat' OUTPUTFORMAT 'org.apache.hadoop.hive.ql.io.IgnoreKeyTextOutputFormat'`
   
 
 For example, if you define a View in the following way:
 
     storedAs(Csv())
 
-.. Schedoscope's HiveQL will automatically add to the `CREATE EXTERNAL table ...` statement the following clause: 
+.. Schedoscope's HiveQL will automatically add to the `CREATE EXTERNAL TABLE` statement the following clause: 
 
     [...]
     ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.OpenCSVSerde'
@@ -366,7 +366,7 @@ Note that it assumes s3n URI Scheme by default. If one would require, for exampl
 
     storedAs(S3("schedoscope-bucket-test", OptimizedRowColumnar(), "s3a"))
 
-.. Schedoscope's HiveQL will automatically add to the SQL "CREATE EXTERNAL table ..." statement the following clause: 
+.. Schedoscope's HiveQL will automatically add to the SQL "CREATE EXTERNAL TABLE" statement the following clause: 
 
     [...]
 	STORED AS ORC
