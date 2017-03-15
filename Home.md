@@ -16,7 +16,7 @@ Scheduling with Schedoscope is based on three principles:
 
 Get a glance of what Schedoscope does for you:
 
-- [Schedoscope at a Glance](Schedoscope at a Glance)
+- [Schedoscope at a Glance](Schedoscope-at-a-Glance)
 
 Build it:
 
@@ -26,11 +26,11 @@ Build it:
 
 Follow the Open Street Map tutorial to install and run Schedoscope in a standard Hadoop distribution image:
 
-- [Open Street Map Tutorial](Open Street Map Tutorial)
+- [Open Street Map Tutorial](Open-Street-Map-Tutorial)
 
 Read the View DSL Primer for more information about the capabilities of the Schedoscope DSL:
 
-- [Schedoscope View DSL Primer](Schedoscope View DSL Primer)
+- [Schedoscope View DSL Primer](Schedoscope-View-DSL-Primer)
 
 Read more about how Schedoscope actually performs its scheduling work:
 
@@ -44,7 +44,7 @@ Check out Metascope! It's an add-on to Schedoscope for collaborative metadata ma
 </a>
 </p>
 
-- [Metascope Features and Screenshots](Metascope Primer)
+- [Metascope Features and Screenshots](Metascope-Primer)
 
 ## News
 
