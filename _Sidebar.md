@@ -22,7 +22,7 @@ Schedoscope
 ### View Transformations
 * [NoOp](NoOp-Transformations)
 * [File System](File-System-Transformations)
-* [Hive](Hive Transformations)
+* [Hive](Hive-Transformations)
 * [MapReduce](MapReduce-Transformations)
 * [Spark](Spark-Transformations)
 * [Pig](Pig-Transformations)
