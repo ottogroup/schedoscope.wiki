@@ -58,6 +58,7 @@ In real-world production deployment scenarios, you should probably follow a diff
                 <version>2.2.5</version>
                 <scope>test</scope>
             </dependency>
+
             <dependency>
                 <groupId>hadoop-launcher</groupId>
                 <artifactId>hadoop-launcher</artifactId>
