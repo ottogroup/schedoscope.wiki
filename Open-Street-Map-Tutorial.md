@@ -290,7 +290,7 @@ _Way more interesting is to see Schedoscope discover change all by itself, howev
 
 7. Open the query that computes the `Restaurants` view in an editor:
 
-        [cloudera@quickstart schedoscope-tutorial]$ vim src/main/resources/Hiveql/datahub/insert_restaurants.sql 
+        [cloudera@quickstart schedoscope-tutorial]$ vim src/main/resources/hiveql/datahub/insert_restaurants.sql 
 
 7. From now on, restaurant names are to be uppercase. So wrap the statement
 
@@ -372,7 +372,7 @@ Finally, we are able to take a look at the `ShopProfiles` view. Press `CTRL-T` a
         HiveTransformation(
           insertInto(
             this,
-            queryFromResource("Hiveql/datamart/insert_shop_profiles.sql"),
+            queryFromResource("hiveql/datamart/insert_shop_profiles.sql"),
             settings = Map("parquet.compression" -> "GZIP")))
           .configureWith(defaultHiveQlParameters(this))
       }
