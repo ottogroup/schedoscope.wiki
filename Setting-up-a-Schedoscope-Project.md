@@ -21,35 +21,35 @@ In real-world production deployment scenarios, you should probably follow a diff
             <dependency>
                 <groupId>schedoscope</groupId>
                 <artifactId>schedoscope-core</artifactId>
-                <version>0.8.2</version>
+                <version>0.8.3</version>
             </dependency>
 
             <!-- If you need Oozie transformations, add the following dependency -->
             <dependency>
                 <groupId>schedoscope</groupId>
                 <artifactId>schedoscope-transformation-oozie</artifactId>
-                <version>0.8.2</version>
+                <version>0.8.3</version>
             </dependency>
 
             <!-- If you need Pig transformations, add the following dependency -->
             <dependency>
                 <groupId>schedoscope</groupId>
                 <artifactId>schedoscope-transformation-pig</artifactId>
-                <version>0.8.2</version>
+                <version>0.8.3</version>
             </dependency>
 
             <!-- If you need Shell transformations, add the following dependency -->
             <dependency>
                 <groupId>schedoscope</groupId>
                 <artifactId>schedoscope-transformation-shell</artifactId>
-                <version>0.8.2</version>
+                <version>0.8.3</version>
             </dependency>
 
             <!-- If you need Spark transformations, add the following dependency -->
             <dependency>
                 <groupId>schedoscope</groupId>
                 <artifactId>schedoscope-transformation-spark</artifactId>
-                <version>0.8.2</version>
+                <version>0.8.3</version>
             </dependency>
 
             <dependency>
@@ -70,7 +70,7 @@ In real-world production deployment scenarios, you should probably follow a diff
             <dependency>
                 <groupId>minioozie</groupId>
                 <artifactId>minioozie</artifactId>
-                <version>1.2.2</version>
+                <version>1.2.3</version>
                 <scope>test</scope>
             </dependency>
         </dependencies>
