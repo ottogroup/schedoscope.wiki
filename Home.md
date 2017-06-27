@@ -39,8 +39,8 @@ Read more about how Schedoscope actually performs its scheduling work:
 Check out Metascope! It's an add-on to Schedoscope for collaborative metadata management, data discovery and exploration, and data lineage tracing:
 
 <p align="center">
-<a href="https://raw.githubusercontent.com/wiki/ottogroup/schedoscope/images/lineage.png">
-<img src="https://raw.githubusercontent.com/wiki/ottogroup/schedoscope/images/lineage.png" width="100%">
+<a href="https://raw.githubusercontent.com/wiki/ottogroup/schedoscope/images/view-lineage.png">
+  <img src="https://raw.githubusercontent.com/wiki/ottogroup/schedoscope/images/view-lineage.png" width="100%">
 </a>
 </p>
 

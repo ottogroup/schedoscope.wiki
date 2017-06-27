@@ -222,7 +222,7 @@ You need to know the dependencies for a table or need to figure out which other 
 
 Take a look at the lineage graph to get a better understanding of your data. Click on the nodes to get further metadata for tables and transformations, e.g. last transformations timestamps and table status information:
 
-![Table lineage graph](images/lineage.png)
+![Table lineage graph](images/view-lineage.png)
 
 Check the [Metascope Primer](Metascope Primer) to get a complete list of features which Metascope has to offer.
 

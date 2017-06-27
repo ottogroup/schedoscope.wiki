@@ -3,8 +3,8 @@ Metascope is a web application for collaborative discovery, search, annotation, 
 Metascope uses Schedoscope's view specifications integrating definitions of table structure, dependencies, and computation logic to build a metadata repository. A lightweight web interface and a REST API exposes this repository to users - not just technical users but **especially business users** - and applications.
 
 <p align="center">
-<a href="https://raw.githubusercontent.com/wiki/ottogroup/schedoscope/images/lineage.png">
-<img src="https://raw.githubusercontent.com/wiki/ottogroup/schedoscope/images/lineage.png" width="100%">
+<a href="https://raw.githubusercontent.com/wiki/ottogroup/schedoscope/images/view-lineage.png">
+  <img src="https://raw.githubusercontent.com/wiki/ottogroup/schedoscope/images/view-lineage.png" width="100%">
 </a>
 </p>
 
@@ -75,17 +75,21 @@ If the table is partitioned, a separate section named 'Parameters' shows a simil
 ## Data Lineage
 One of the key features of Metascope is the ability to trace data lineage of tables and table partitions. Understanding the flow of data through your datahub is essential for interpreting data, judging its origins and quality.
 
-Schedoscope views explicitly specify their dependencies. This makes it easy for Metascope to gather dependency information and display it to the users. There is no need for retroactive crawling through Hadoop system logs to infer data lineage information, which would not only be computationally expensive and frequently inaccurate but most likely too technical and fine-grained for consumption by business users.
+Schedoscope views explicitly specify their dependencies on the view level. This makes it easy for Metascope to gather dependency information and display it to the users. 
 
 [[[images/dependency.png|alt="Dependencies"]]](https://raw.githubusercontent.com/wiki/ottogroup/schedoscope/images/dependency.png)
 
 The dependency section shows all tables from which the current table was computed as well as all tables which are computed from the current table. 
 
-As a default, only direct dependencies are shown. *Show transitive dependencies* will recursively navigate through the lineage graph and display all direct and indirect dependencies. This is a neat feature if one wants to judge the impact a change to a table would have.
+By default, only direct dependencies are shown. *Show transitive dependencies* will recursively navigate through the lineage graph and display all direct and indirect dependencies. This is a neat feature if one wants to judge the impact a change to a table would have.
 
-[[[images/lineage.png|alt="Lineage"]]](https://raw.githubusercontent.com/wiki/ottogroup/schedoscope/images/lineage.png)
+[[[images/view-lineage.png|alt="Lineage"]]](https://raw.githubusercontent.com/wiki/ottogroup/schedoscope/images/view-lineage.png)
 
-The lineage graph provides a visual representation of data lineage information. Navigating this graph, users can get a better understanding of the interrelationships between tables and navigate between them.
+The view-level lineage graph provides a visual representation of the dependency structure. Navigating this graph, users can get a better understanding of the interrelationships between tables and navigate between them.
+
+[[[images/view-lineage.png|alt="Lineage"]]](https://raw.githubusercontent.com/wiki/ottogroup/schedoscope/images/schema-lineage.png)
+
+Moreover, Schedoscope is able to compute field-level lineage for Hive transformations or use the explicitly given lineage specified with the View DSL. There is a graphical representation of this information available, too, which can be opened by clicking the button in the *Schema* tab. You can now explore the field-level lineage by clicking on the graph's nodes, which will expand a level of it.
 
 ## Table partitions
 This section displays all partitions on the table. It shows the partition parameters and their values, Schedoscope's scheduling status for the partition, when the last successful transformation of the partition occurred, and how long it took.
