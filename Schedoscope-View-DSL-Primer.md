@@ -427,7 +427,42 @@ Examples:
         for (shopCode <- MyApp.allShopCodesThatExist; (prevYear, prevMonth, prevDay) <- thisAndPrevDays(year, month, day)) 
           yield Product(p(shopCode), p(prevYear), p(prevMonth), p(prevDay))
       )
-    } 
+    }
+
+# Lineage
+
+Schedoscope is able to compute attribute-level lineage for views, if the view is transformed via Hive (see the following section). The lineage information will then be extracted from the given HiveQL statement. However, lineage can only be computed, if the HiveQL statement is compatible with Schedoscope's extension of Apache Calcite's SQL parser. Calcite's SQL dialect is described [here](https://calcite.apache.org/docs/reference.html). In particular, UDTFs and `LATERAL VIEW` expressions are *not supported*.
+
+If you happen to have an incompatible HiveQL query or use another type of transformation, you can specify the lineage manually, nevertheless. To do this, you can use `affects()` function within the `dependsOn()` statement. Here is an example for this:
+
+```Scala
+case class ProductWithBrand(
+  shopCode: Parameter[String]
+  year: Parameter[String],
+  month: Parameter[String],
+  day: Parameter[String]
+) extends View
+  with DailyShopParameterization
+  with JobMetadata {
+  
+  val productId = fieldOf[String]
+  val productName = fieldOf[String]
+  val productPrice = fieldOf[String]
+  val brandName = fieldOf[String]
+  val brandId = fieldOf[String]
+
+  val product = dependsOn(() => Product(p(shopCode), p(year), p(month), p(day)).affects(p => Seq(
+    p.id -> productId, p.name -> productName, p.price -> productPrice
+  ))
+  val brand = dependsOn(() => Brand(p(shopCode), p(year), p(month), p(day)).affects(b => Seq(
+    b.name -> brandName, b.id -> brandId
+  ))
+}
+```
+
+Note that you specify *influence*, not *dependence* within this function. Therefore, the first `affects()` call says: `p.id` affects `productId`, which means that the lineage of `productId` is the field `p.id`.
+
+If Schedoscope cannot compute a view's lineage and you do not specify explicit lineage using `affects()`, Schedoscope assumes the transformation to be a black box. This means: A view's field's lineage consists of *every* field from its dependencies.
 
 # Transformations
 
