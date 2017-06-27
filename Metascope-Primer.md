@@ -87,7 +87,7 @@ By default, only direct dependencies are shown. *Show transitive dependencies* w
 
 The view-level lineage graph provides a visual representation of the dependency structure. Navigating this graph, users can get a better understanding of the interrelationships between tables and navigate between them.
 
-[[[images/view-lineage.png|alt="Lineage"]]](https://raw.githubusercontent.com/wiki/ottogroup/schedoscope/images/schema-lineage.png)
+[[[images/schema-lineage.png|alt="Lineage"]]](https://raw.githubusercontent.com/wiki/ottogroup/schedoscope/images/schema-lineage.png)
 
 Moreover, Schedoscope is able to compute field-level lineage for Hive transformations or use the explicitly given lineage specified with the View DSL. There is a graphical representation of this information available, too, which can be opened by clicking the button in the *Schema* tab. You can now explore the field-level lineage by clicking on the graph's nodes, which will expand a level of it.
 
