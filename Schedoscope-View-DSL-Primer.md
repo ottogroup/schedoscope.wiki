@@ -471,14 +471,14 @@ Each view can be assigned a transformation. A transformation is a computation ru
 A transformation is assigned to a view by calling `transformVia()` and - again lazily - passing it a function that returns a transformation - namely a case class subclassing from `Transformation` - encapsulating the computation.
 
 The following transformation types are supported:
-- [NoOp](NoOp Transformations)
-- [File System](File System Transformations)
-- [Hive](Hive Transformations)
+- [NoOp](NoOp-Transformations)
+- [File System](File-System-Transformations)
+- [Hive](Hive-Transformations)
 - [Pig](Pig-Transformations)
-- [MapReduce](MapReduce Transformations)
-- [Spark](Spark Transformations)
-- [Oozie](Oozie Transformations)
-- [Shell](Shell Transformations)
+- [MapReduce](MapReduce-Transformations)
+- [Spark](Spark-Transformations)
+- [Oozie](Oozie-Transformations)
+- [Shell](Shell-Transformations)
 
 As fields and parameters of a view are just properties of the object representing the view. As such, they can be accessed and queried when constructing transformation objects. The following methods are available:
 
