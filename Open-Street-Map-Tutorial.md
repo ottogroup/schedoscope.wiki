@@ -220,9 +220,17 @@ You need to know the dependencies for a table or need to figure out which other 
 
 ![Table dependency page](images/dependency.png)
 
-Take a look at the lineage graph to get a better understanding of your data. Click on the nodes to get further metadata for tables and transformations, e.g. last transformations timestamps and table status information:
+Take a look at the lineage graph to get a better understanding of your data lineage on the view level. Click on the nodes to expand the lineage tree by a level.
 
 ![Table lineage graph](images/view-lineage.png)
+
+On top of the view-level lineage, you can also analyze field-level lineage with Metascope. Click on the *Schema* tab to take a look at the view's schema. The button *Show Lineage Graph* at the very bottom of the page opens a graphical representation of the field-level lineage that is analogous to the view-level lineage. 
+
+![Schema](images/tutorial-schema.png)
+
+This graph is separated into two parts, showing the forward lineage (*influences*) and backward lineage (*dependencies*). You can explore the lineage data by clicking on the graph's nodes, which will fade-in another level of it.
+
+![Schema Lineage Graph](images/schema-lineage.png)
 
 Check the [Metascope Primer](Metascope-Primer) to get a complete list of features which Metascope has to offer.
 
