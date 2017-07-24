@@ -1,4 +1,4 @@
-**IN BETA**
+**IN BETA not included in current release**
 
 # Summary
 
