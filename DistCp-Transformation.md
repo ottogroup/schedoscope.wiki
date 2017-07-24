@@ -1,3 +1,5 @@
+** IN BETA **
+
 # Summary
 
 Schedoscope includes a way to leverage DistCp from within. The DistCp Transformation starts a DistCp. The transformation can be used to produce view data by copying files from diverse sources into a view's `fullPath`. As such, they are particularily suitable in the stage areas of a data warehouse.
