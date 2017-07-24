@@ -39,7 +39,7 @@ The development mode is enabled and configured via the `schedoscope.conf`. Check
     prodViewDataHdfsRoot = "/hdp"
   }
 ``` 
-The `viewUrl` marks the view to be under development. The remaining settings help schedoscope to determine the location of views in the schedoscope instance you wan't to copy from. In principle you can copy these values from the schedoscop.conf of the instance you wan't to get data from.
+The `viewUrl` marks the view under development. The remaining settings help schedoscope to determine the location of views in the remote schedoscope instance you wan't to copy from. In principle you can copy these values from the  schedoscop.conf of the instance you wan't to get data from.
 
 ## Trigger distcp via ssh
 
