@@ -32,8 +32,8 @@ The behavior of DistCp is highly configurable. To expose all the available optio
 
 | Value        | Description           |
 | ------------- |-------------  | 
-| `sourcePaths`      | List of source paths. Setting this will overwrite the `sources` parameter of [[DistCpTransformation]].                 |
-| `targetPath`     | Target path. Setting this will overwrite the `target` parameter of [[DistCpTransformation]].                               |
+| `sourcePaths`      | List of source paths. Setting this will overwrite the `sources` parameter of `DistCpTransformation`.                 |
+| `targetPath`     | Target path. Setting this will overwrite the `target` parameter of `DistCpTransformation`.                               |
 | `atomicCommit` | Enable atomic commit. Data will either be available at final target in a complete and consistent form, or not at all.      |
 | `update` |  Set if source and target folder contents be sync'ed up. |
 | `deleteMissing` | Delete the files existing in the dst but not in src. |
@@ -41,84 +41,23 @@ The behavior of DistCp is highly configurable. To expose all the available optio
 | `overwrite` | Overwrite folders/files at destination. |
 | `skipCRC` | Whether to skip CRC checks between source and target paths. |
 | `blocking` | Set if Disctp should run blocking or non-blocking |
-| `useDiff` | <p> Use snapshot diff report between given two snapshots to identify the difference between source and target, and apply the diff to the target to make it in sync with source. <\p> <p>This option is valid only with `update` option and the following conditions should be satisfied.<\p> <p><ul> <li> Both the source and the target FileSystem must be DistributedFileSystem. <li> Two snapshots `fromSnapshot` and `toSnapshot` have been created on the source FS, and `fromSnapshot` is older than `toSnapshot`. <li> The target has the same snapshot `fromSnapshot`. No changes have been made on the target since `fromSnapshot` was created, thus [[fromSnapshot]] has the same content as the current state of the target. All the files/directories in the target are the same with source’s `fromSnapshot`. </ul><p> |
-| `useRDiff` | <p>Use snapshot diff report between given two snapshots to identify what has been changed on the target since the snapshot [[fromSnapshot]] was created on the target, and apply the diff reversely to the target, and copy modified files from the source’s [[fromSnapshot]], to make the target the same as [[fromSnapshot]]. <\p> <p> This option is valid only with [[syncFolder]] option and the following conditions should be satisfied. <\p> <p><ul> <li> Both the source and the target FileSystem must be DistributedFileSystem. The source and the target can be two different clusters/paths, or they can be exactly the same cluster/path. In the latter case, modified files are copied from target’s <oldSnapshot> to target’s current state). <li> Two snapshots <newSnapshot> and <oldSnapshot> have been created on the target FS, and <oldSnapshot> is older than <newSnapshot>. No change has been made on target since <newSnapshot> was created on the target. <li> The source has the same snapshot <oldSnapshot>, which has the same content as the <oldSnapshot> on the target. All the files/directories in the target’s <oldSnapshot> are the same with source’s <oldSnapshot>. </ul><p> |
-  var useRdiff = false
+| `useDiff` | <p> Use snapshot diff report between given two snapshots to identify the difference between source and target, and apply the diff to the target to make it in sync with source. <\p> <p>This option is valid only with `update` option and the following conditions should be satisfied.<\p> <p><ul> <li> Both the source and the target FileSystem must be DistributedFileSystem. <li> Two snapshots `fromSnapshot` and `toSnapshot` have been created on the source FS, and `fromSnapshot` is older than `toSnapshot`. <li> The target has the same snapshot `fromSnapshot`. No changes have been made on the target since `fromSnapshot` was created, thus `fromSnapshot` has the same content as the current state of the target. All the files/directories in the target are the same with source’s `fromSnapshot`. </ul><p> |
+| `useRDiff` | <p>Use snapshot diff report between given two snapshots to identify what has been changed on the target since the snapshot `fromSnapshot` was created on the target, and apply the diff reversely to the target, and copy modified files from the source’s `fromSnapshot`, to make the target the same as `fromSnapshot`. <\p> <p> This option is valid only with `syncFolder` option and the following conditions should be satisfied. <\p> <p><ul> <li> Both the source and the target FileSystem must be DistributedFileSystem. The source and the target can be two different clusters/paths, or they can be exactly the same cluster/path. In the latter case, modified files are copied from target’s <oldSnapshot> to target’s current state). <li> Two snapshots <newSnapshot> and <oldSnapshot> have been created on the target FS, and <oldSnapshot> is older than <newSnapshot>. No change has been made on target since <newSnapshot> was created on the target. <li> The source has the same snapshot <oldSnapshot>, which has the same content as the <oldSnapshot> on the target. All the files/directories in the target’s <oldSnapshot> are the same with source’s <oldSnapshot>. </ul><p> |
+| numListstatusThreads | Set the number of threads to use for listStatus. We allow max 40 threads. Setting numThreads to zero signify we should use the value from conf properties. |
+| maxMaps |Set the max number of mappers to use for copy. |
+| mapBandwidth | Specify bandwidth per map, in MB/second. |
+| sslConfigurationFile | Set the SSL configuration file path to use with hftps:// (local path). |
+| copyStrategy | Set the copy strategy to use.</br> Should map to a strategy implementation in distp-default.xml. |
+| preserveStatus | A set of file attributes that need to be preserved. |
+| preserveRawXattrs | Indicate that raw.* xattrs should be preserved. |
+| atomicWorkPath | Set the tmp folder for atomic commit. |
+| logPath | Set the log path where distcp output logs are stored. </br> Uses JobStagingDir/_logs by default. |
+| sourceFileListing | File containing list of source paths. This will overwrite `sourcePaths`. |
+| filtersFile | The path to a list of patterns to exclude from copy. |
+| append | Set if we want to append new data to target files. This is valid only with `syncFolder` option and CRC is not skipped. |
+| fromSnapshot | Set the old snapshot folder for `useDiff`/`useRdiff` |
+| toSnapshot | Set the new snapshot folder for `useDiff`/`useRdiff` |
 
-  /**
-    * Set the number of threads to use for listStatus. We allow max 40
-    * threads. Setting numThreads to zero signify we should use the value
-    * from conf properties.
-    */
-  var numListstatusThreads: Int = 0
-
-  /**
-    * Set the max number of maps to use for copy
-    */
-  var maxMaps: Int = DistCpConstants.DEFAULT_MAPS
-
-  /**
-    *   Specify bandwidth per map, in MB/second.
-    */
-  var mapBandwidth: Int = DistCpConstants.DEFAULT_BANDWIDTH_MB
-
-  /**
-    * Set the SSL configuration file path to use with hftps:// (local path)
-    */
-  var sslConfigurationFile: String = _
-
-  /**
-    * Set the copy strategy to use. Should map to a strategy implementation
-    * in distp-default.xml
-    */
-  var copyStrategy = DistCpConstants.UNIFORMSIZE
-
-  /**
-    *  A set of file attributes that need to be preserved.
-    */
-  var preserveStatus: Set[FileAttribute] = Set()
-
-  /**
-    * Indicate that raw.* xattrs should be preserved
-    */
-  var preserveRawXattrs: Boolean = _
-
-  /**
-    * Set the tmp folder for atomic commit.
-    */
-  var atomicWorkPath: Path = _
-
-  /**
-    * Set the log path where distcp output logs are stored
-    * Uses JobStagingDir/_logs by default.
-    */
-  var logPath: Path = _
-
-  /**
-    * File containing list of source paths. This will overwrite [[sourcePaths]].
-    */
-  var sourceFileListing: Path = _
-
-  /**
-    * The path to a list of patterns to exclude from copy.
-    */
-  var filtersFile: String = _
-
-  /**
-    * Set if we want to append new data to target files. This is valid only with
-    * [[syncFolder]] option and CRC is not skipped.
-    */
-  var append = false
-
-  /**
-    * Set the old snapshot folder for [[useDiff]]/[[useRdiff]]
-    */
-  var fromSnapshot: String = _
-
-  /**
-    * Set the new snapshot folder for [[useDiff]]/[[useRdiff]]
-    */
-  var toSnapshot: String = _
 
 # Helpers
 
