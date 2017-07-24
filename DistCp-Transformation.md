@@ -28,9 +28,17 @@ For detailed information regarding DistCp check out the official documentation: 
 
 # Configuration
 
-The behavior of DistCp is highly configurable. To expose all the available options Schedoscope includes the DistConfiguration class. The class expose the following options:
+The behavior of DistCp is highly configurable. To expose all the available options Schedoscope includes the DistConfiguration class. 
+```scala
+val conf = DistCpConfiguration()
+  conf.maxMaps = 20
+  conf.atomicCommit = true
+  transformVia(() => DistCpTransformation.copyToView(product(), this)
+    .configureWith(conf))
+```
 
-| Value        | Description           |
+The class has the following options:
+| Option       | Description           |
 | ------------- |-------------  | 
 | `sourcePaths`      | List of source paths. Setting this will overwrite the `sources` parameter of `DistCpTransformation`.                 |
 | `targetPath`     | Target path. Setting this will overwrite the `target` parameter of `DistCpTransformation`.                               |
@@ -41,8 +49,8 @@ The behavior of DistCp is highly configurable. To expose all the available optio
 | `overwrite` | Overwrite folders/files at destination. |
 | `skipCRC` | Whether to skip CRC checks between source and target paths. |
 | `blocking` | Set if Disctp should run blocking or non-blocking |
-| `useDiff` | <p> Use snapshot diff report between given two snapshots to identify the difference between source and target, and apply the diff to the target to make it in sync with source. <\p> <p>This option is valid only with `update` option and the following conditions should be satisfied.<\p> <p><ul> <li> Both the source and the target FileSystem must be DistributedFileSystem. <li> Two snapshots `fromSnapshot` and `toSnapshot` have been created on the source FS, and `fromSnapshot` is older than `toSnapshot`. <li> The target has the same snapshot `fromSnapshot`. No changes have been made on the target since `fromSnapshot` was created, thus `fromSnapshot` has the same content as the current state of the target. All the files/directories in the target are the same with source’s `fromSnapshot`. </ul><p> |
-| `useRDiff` | <p>Use snapshot diff report between given two snapshots to identify what has been changed on the target since the snapshot `fromSnapshot` was created on the target, and apply the diff reversely to the target, and copy modified files from the source’s `fromSnapshot`, to make the target the same as `fromSnapshot`. <\p> <p> This option is valid only with `syncFolder` option and the following conditions should be satisfied. <\p> <p><ul> <li> Both the source and the target FileSystem must be DistributedFileSystem. The source and the target can be two different clusters/paths, or they can be exactly the same cluster/path. In the latter case, modified files are copied from target’s <oldSnapshot> to target’s current state). <li> Two snapshots <newSnapshot> and <oldSnapshot> have been created on the target FS, and <oldSnapshot> is older than <newSnapshot>. No change has been made on target since <newSnapshot> was created on the target. <li> The source has the same snapshot <oldSnapshot>, which has the same content as the <oldSnapshot> on the target. All the files/directories in the target’s <oldSnapshot> are the same with source’s <oldSnapshot>. </ul><p> |
+| `useDiff` | <p> Use snapshot diff report between given two snapshots to identify the difference between source and target, and apply the diff to the target to make it in sync with source. </p> <p>This option is valid only with `update` option and the following conditions should be satisfied.</p> <p><ul> <li> Both the source and the target FileSystem must be DistributedFileSystem. <li> Two snapshots `fromSnapshot` and `toSnapshot` have been created on the source FS, and `fromSnapshot` is older than `toSnapshot`. <li> The target has the same snapshot `fromSnapshot`. No changes have been made on the target since `fromSnapshot` was created, thus `fromSnapshot` has the same content as the current state of the target. All the files/directories in the target are the same with source’s `fromSnapshot`. </ul><p> |
+| `useRDiff` | <p>Use snapshot diff report between given two snapshots to identify what has been changed on the target since the snapshot `fromSnapshot` was created on the target, and apply the diff reversely to the target, and copy modified files from the source’s `fromSnapshot`, to make the target the same as `fromSnapshot`. </p> <p> This option is valid only with `syncFolder` option and the following conditions should be satisfied. </p> <p><ul> <li> Both the source and the target FileSystem must be DistributedFileSystem. The source and the target can be two different clusters/paths, or they can be exactly the same cluster/path. In the latter case, modified files are copied from target’s <oldSnapshot> to target’s current state). <li> Two snapshots <newSnapshot> and <oldSnapshot> have been created on the target FS, and <oldSnapshot> is older than <newSnapshot>. No change has been made on target since <newSnapshot> was created on the target. <li> The source has the same snapshot <oldSnapshot>, which has the same content as the <oldSnapshot> on the target. All the files/directories in the target’s <oldSnapshot> are the same with source’s <oldSnapshot>. </ul><p> |
 | numListstatusThreads | Set the number of threads to use for listStatus. We allow max 40 threads. Setting numThreads to zero signify we should use the value from conf properties. |
 | maxMaps |Set the max number of mappers to use for copy. |
 | mapBandwidth | Specify bandwidth per map, in MB/second. |
