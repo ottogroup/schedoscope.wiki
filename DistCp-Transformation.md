@@ -31,10 +31,10 @@ For detailed information regarding DistCp check out the official documentation: 
 The behavior of DistCp is highly configurable. To expose all the available options Schedoscope includes the DistConfiguration class. 
 ```scala
 val conf = DistCpConfiguration()
-  conf.maxMaps = 20
-  conf.atomicCommit = true
-  transformVia(() => DistCpTransformation.copyToView(product(), this)
-    .configureWith(conf))
+conf.maxMaps = 20
+conf.atomicCommit = true
+transformVia(() => DistCpTransformation.copyToView(product(), this)
+  .configureWith(conf))
 ```
 
 The class has the following options:
