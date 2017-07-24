@@ -1,4 +1,4 @@
-** IN BETA **
+**IN BETA**
 
 # Summary
 
