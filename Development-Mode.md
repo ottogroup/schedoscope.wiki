@@ -1,6 +1,6 @@
 **IN BETA Not included in current release**
 
-Schedoscope's has a development mode which assist you in testing views on a dev cluster. The feature let's you mark a view for in development. If a materialize command addresses this particular view it load it's dependencies from a different enviroment or even cluster. In particular it will transform it's dependencies using a distcp transformation copying data from a configured environment/ hadoop cluster.
+Schedoscope's has a development mode which assist you in testing views in a dev environment. The feature allows you mark a view for in development. If a materialize command addresses this particular view it will load its dependencies from a different enviroment or even cluster. In particular it will transform its dependencies using a [distcp transformation](https://github.com/ottogroup/schedoscope/wiki/DistCp-Transformation) copying data from a configured environment/ hadoop cluster.
 
 ## Usage
 
