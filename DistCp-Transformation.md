@@ -39,12 +39,7 @@ The behavior of DistCp is highly configurable. To expose all the available optio
 | `overwrite` | Overwrite folders/files at destination. |
 | `skipCRC` | Whether to skip CRC checks between source and target paths. |
 | `blocking` | Set if Disctp should run blocking or non-blocking |
-| `useDiff` | <p> Use snapshot diff report between given two snapshots to identify the difference between source and target, and apply the diff to the target to make it in sync with source. <\p> <p>This option is valid only with [[syncFolder]] option and the following conditions should be satisfied.<\p> <p><ul> <li> Both the source and the target FileSystem must be DistributedFileSystem. <li> Two snapshots [[fromSnapshot]] and [[toSnapshot]] have been created on the source FS,
-      and [[fromSnapshot]] is older than [[toSnapshot]]. <li> The target has the same snapshot [[fromSnapshot]]. No changes have been made
-         on the target since [[fromSnapshot]] was created, thus [[fromSnapshot]] has the same content
-          as the current state of the target.
-         All the files/directories in the target are the same with source’s [[fromSnapshot]].
-     </ul><p> |
+| `useDiff` | <p> Use snapshot diff report between given two snapshots to identify the difference between source and target, and apply the diff to the target to make it in sync with source. <\p> <p>This option is valid only with [[syncFolder]] option and the following conditions should be satisfied.<\p> <p><ul> <li> Both the source and the target FileSystem must be DistributedFileSystem. <li> Two snapshots [[fromSnapshot]] and [[toSnapshot]] have been created on the source FS, and [[fromSnapshot]] is older than [[toSnapshot]]. <li> The target has the same snapshot [[fromSnapshot]]. No changes have been made on the target since [[fromSnapshot]] was created, thus [[fromSnapshot]] has the same content as the current state of the target. All the files/directories in the target are the same with source’s [[fromSnapshot]]. </ul><p> |
 
      
     
