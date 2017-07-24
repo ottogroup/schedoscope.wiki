@@ -26,6 +26,18 @@ The DistCp transformation copies source files and folders matching a GLOB patter
 
 For detailed information regarding DistCp check out the official documentation: [here](https://hadoop.apache.org/docs/current/hadoop-distcp/DistCp.html).
 
+# Helpers
+
+DistCp's handling of destination and target paths is a little bit unconventional. So the DistCp transfortion has the following helpers:
+
+* `copyToView(sourceView: View, targetView: View)`: Will copy the content of the `fullPath` from the `sourceView` to the `fullPath` of the target view.
+
+* `copyToDirToView(sourcePath: String, targetView: View)`: Will copy the content of the `sourcePath` folder to the `fullPath` of the target view.
+
+* `copyToFileToView(sourceFile: String, targetView: View)`: Will copy the `sourceFile` to the `fullPath` of the target view.
+
+Example: `DistCpTransformation.copyToView(ProductBrandView(p(2016),p(11),p(12)), this)`.
+
 # Configuration
 
 The behavior of DistCp is highly configurable. To expose all the available options Schedoscope includes the DistConfiguration class. 
@@ -66,17 +78,6 @@ The class has the following options:
 | append | Set if we want to append new data to target files. This is valid only with `syncFolder` option and CRC is not skipped. |
 | fromSnapshot | Set the old snapshot folder for `useDiff`/`useRdiff` |
 | toSnapshot | Set the new snapshot folder for `useDiff`/`useRdiff` |
-
-
-# Helpers
-
-None  into a view's `fullPath` (i.e., the partition folder in HDFS).
-
-* `from`: The source file or resource files to copy. When given a file path or file pattern, the source is interpreted as an HDFS path. If given a `file://` URL, the source is interpreted as local file system path. If given a `classpath://`, the source is interpreted as a classpath resource. The latter is useful if you want to create source-code managed configuration and lookup tables in Hive.
-
-* `toView`: The files are copied to the `fullPath` of `toView`.
-
-* `recursive`: Copy folders recursively or not. Defaults to `true`.
 
 # Examples
 
