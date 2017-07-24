@@ -106,9 +106,8 @@ Note that it defines the storage format as a `|` delimited CSV text file.
 
 # Packaging and Deployment
 
-NoOp transformations are self-contained, so there are no packaging and deployment aspects to consider.
+DistCp is shipped within the hadoop core.
 
 # Change detection
 
-//flump?
-NoOp transformations have no changeable logic. As a consequence, Schedoscope will not detect any changes to NoOp views and not automatically schedule rematerialization. If you want to rematerialize a NoOp view -- for example, because an external ETL job copied corrected raw data files after the view has already been materialized -- you need to explicitly invalidate the view.
+Schedoscope tries to automatically detect changes to DistCp transformation-based views and to initiate rematerialization of views if the tranformation logic has potentially changed. For DistCp transformations, this checksum is based on the `sources` and `target` paths.
