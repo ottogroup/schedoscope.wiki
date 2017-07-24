@@ -38,6 +38,7 @@ transformVia(() => DistCpTransformation.copyToView(product(), this)
 ```
 
 The class has the following options:
+
 | Option       | Description           |
 | ------------- |-------------  | 
 | `sourcePaths`      | List of source paths. Setting this will overwrite the `sources` parameter of `DistCpTransformation`.                 |
