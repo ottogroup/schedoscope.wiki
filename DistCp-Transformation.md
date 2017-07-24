@@ -36,7 +36,11 @@ DistCp's handling of destination and target paths is a little bit unconventional
 
 * `copyToFileToView(sourceFile: String, targetView: View)`: Will copy the `sourceFile` to the `fullPath` of the target view.
 
-Example: `DistCpTransformation.copyToView(ProductBrandView(p(2016),p(11),p(12)), this)`.
+Example: 
+```scala
+val product = dependsOn(() => ProductBrand(shopCode, year, month, day))
+transformVia(() => DistCpTransformation.copyToView(product(), this))
+```
 
 # Configuration
 
