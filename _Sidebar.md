@@ -18,6 +18,7 @@ Schedoscope
 * [Storage Formats](Storage-Formats)
 * [View Traits](View-Traits)
 * [Test Framework](Test-Framework)
+* [Dev Mode](Development-Mode)
 
 ### View Transformations
 * [NoOp](NoOp-Transformations)
@@ -39,6 +40,7 @@ Schedoscope
 * [Bundling and Deploying](Bundling-and-Deploying)
 * [Configuration](Configuring-Schedoscope)
 * [Starting](Starting-Schedoscope)
+
 
 ### Scheduling Commands
 * [Command Reference](Scheduling-Command-Reference)

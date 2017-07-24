@@ -1,3 +1,5 @@
+**in beta**
+
 Schedoscope's has a development mode which assist you in testing views on a dev cluster. The feature let's you mark a view for in development. If a materialize command addresses this particular view it load it's dependencies from a different enviroment or even cluster. In particular it will transform it's dependencies using a distcp transformation copying data from a configured environment/ hadoop cluster.
 
 ## Usage
@@ -41,4 +43,24 @@ The `viewUrl` marks the view to be under development. The remaining settings hel
 
 ## Trigger distcp via ssh
 
-In some cases the namenode of the production cluster is not accessabilarizoetj
+In some cases the namenode of the production cluster is not accessible from the dev environment. In this case the distcp command can be executed via ssh. Provided the prod cluster has access to the namenodes of your dev cluster. At the moment all authentication is done via Kerberos including ssh. The feature can by enbled by extending the previous configuration:
+
+```
+  development {
+    
+    ...
+
+    #
+    # Enables the usage of ssh to run the distcp on a remote machine. Default is false.
+    #
+    sshEnabled = true
+
+    #
+    # Ssh to this machine. Only needed if ssh is enabled. Default is "".
+    #
+    sshTarget = "remote-machine"
+   
+  }
+```
+> **Note**: The ssh command is executed by a shell transformation. Which by default has a concurrency of 1. To speed up the copy process you can increase this value.
+
