@@ -41,7 +41,7 @@ Schedoscope
 * [Bundling and Deploying](Bundling-and-Deploying)
 * [Configuration](Configuring-Schedoscope)
 * [Starting](Starting-Schedoscope)
-
+* [Linking Multiple Instances](Linking-Multiple-Instances)
 
 ### Scheduling Commands
 * [Command Reference](Scheduling-Command-Reference)
