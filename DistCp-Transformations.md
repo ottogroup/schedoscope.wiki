@@ -85,24 +85,18 @@ The class has the following options:
 
 # Examples
 
-An example of a stage NoOp view expecting to get its data delivered by an external ETL process:
+An example of using DistCp to copy a file into a view's fullPath:
 
-    case class Productfeed(
-      year: Parameter[String],
-      month: Parameter[String],
-      day: Parameter[String]) extends View
-      with DailyParameterization {
+```scala
+transformVia(() => DistCpTransformation.copyToView("/hdp/prod/stage/input.csv", this))
+```
 
-      val productId = fieldOf[String]
-      val productName = fieldOf[String]
-      val productPrice = fieldOf[Double]
-      
-      comment("Raw product master data")
-      
-      storedAs(TextFile(fieldTerminator = "|", lineTerminator = "\\n"))
-    }
+An example of using DistCp to copy the underlying data of a dependency into a view's fullPath:
 
-Note that it defines the storage format as a `|` delimited CSV text file.
+```scala
+val product = dependsOn(() => ProductBrand(shopCode, year, month, day))
+transformVia(() => DistCpTransformation.copyToView(product(), this))
+```
 
 # Packaging and Deployment
 
