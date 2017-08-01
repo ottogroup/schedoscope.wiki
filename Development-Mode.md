@@ -44,6 +44,7 @@ The `viewUrl` marks the view under development. The remaining settings help sche
 ## Trigger distcp via ssh
 
 In some cases the namenode of the production cluster is not accessible from the dev environment. In this case the distcp command can be executed via ssh. Provided the prod cluster has access to the namenodes of your dev cluster. At the moment all authentication is done via Kerberos including ssh. 
+
 > **Note**: Make sure the target host for ssh is included in the known_hosts.
 
 The feature can by enbled by extending the previous
