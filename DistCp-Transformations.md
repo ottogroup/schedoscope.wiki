@@ -28,7 +28,7 @@ For detailed information regarding DistCp check out the official documentation: 
 
 # Helpers
 
-DistCp's handling of destination and target paths is a little bit unconventional. So the DistCp transfortion has the following helpers:
+DistCp's handling of destination and target paths is a little bit unconventional. So the DistCp transformation has the following helpers:
 
 * `copyToView(sourceView: View, targetView: View)`: Will copy the content of the `fullPath` from the `sourceView` to the `fullPath` of the target view.
 
