@@ -29,7 +29,7 @@ Schedoscope
 * [Pig](Pig-Transformations)
 * [Oozie](Oozie-Transformations)
 * [Shell](Shell-Transformations)
-* [DistCp](DistCp-Transformation)
+* [DistCp](DistCp-Transformations)
 
 ### View Export
 * [JDBC](JDBC-Export)
