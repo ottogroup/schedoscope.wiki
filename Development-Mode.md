@@ -6,6 +6,10 @@ Schedoscope's has a development mode which assist you in testing views in a dev 
 
 The development mode is enabled and configured via the `schedoscope.conf`. Check [Schedoscope Configuration](https://github.com/ottogroup/schedoscope/wiki/Configuring-Schedoscope) for more information. 
 ```
+schedoscope {
+
+  # ...
+
   #
   # Settings related to dev environment
   #
@@ -38,6 +42,8 @@ The development mode is enabled and configured via the `schedoscope.conf`. Check
     #
     prodViewDataHdfsRoot = "/hdp"
   }
+
+}
 ``` 
 The `viewUrl` marks the view under development. The remaining settings help schedoscope to determine the location of views in the remote schedoscope instance you wan't to copy from. In principle you can copy these values from the  schedoscop.conf of the instance you wan't to get data from.
 
@@ -45,7 +51,7 @@ The `viewUrl` marks the view under development. The remaining settings help sche
 
 In some cases the namenode of the production cluster is not accessible from the dev environment. In this case the distcp command can be executed via ssh. Provided the prod cluster has access to the namenodes of your dev cluster. At the moment all authentication is done via Kerberos including ssh. 
 
-> **Note**: Make sure the target host for ssh is included in the known_hosts.
+> **Note**: Ensure the target host for ssh is included in the known_hosts.
 
 The feature can by enbled by extending the previous
 configuration:
