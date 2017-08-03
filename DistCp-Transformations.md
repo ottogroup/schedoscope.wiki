@@ -2,7 +2,7 @@
 
 # Summary
 
-Schedoscope includes a way to leverage DistCp from within. The DistCp Transformation starts a DistCp. The transformation can be used to produce view data by copying files from diverse sources into a view's `fullPath`. As such, they are particularily suitable in the stage areas of a data warehouse.
+Schedoscope includes a way to leverage DistCp for view materialization. The DistCp transformation starts a DistCp job that copies files from diverse sources into a view's `fullPath`. As such, they are particularily suitable in the staging areas of a data warehouse.
 
 # Syntax
 
@@ -38,13 +38,15 @@ DistCp's handling of destination and target paths is a little bit unconventional
 
 Example: 
 ```scala
-val product = dependsOn(() => ProductBrand(shopCode, year, month, day))
+val product = dependsOn(() => Product(shopCode, year, month, day))
+
 transformVia(() => DistCpTransformation.copyToView(product(), this))
 ```
 
 # Configuration
 
-The behavior of DistCp is highly configurable. To expose all the available options Schedoscope includes the DistConfiguration class. 
+The behavior of DistCp is highly configurable. To expose all the available options, Schedoscope includes the DistConfiguration class. 
+
 ```scala
 val conf = DistCpConfiguration()
 conf.maxMaps = 20
@@ -94,13 +96,14 @@ transformVia(() => DistCpTransformation.copyToView("/hdp/prod/stage/input.csv", 
 An example of using DistCp to copy the underlying data of a dependency into a view's fullPath:
 
 ```scala
-val product = dependsOn(() => ProductBrand(shopCode, year, month, day))
+val product = dependsOn(() => Product(shopCode, year, month, day))
+
 transformVia(() => DistCpTransformation.copyToView(product(), this))
 ```
 
 # Packaging and Deployment
 
-DistCp is shipped within the hadoop core.
+DistCp is shipped within the Hadoop core; the DistCp transformation is part of the Schedoscope core as well.
 
 # Change detection
 
