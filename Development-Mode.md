@@ -1,10 +1,12 @@
 **IN BETA Not included in current release**
 
-Schedoscope's has a development mode which assist you in testing views in a dev environment. The feature allows you mark a view for in development. If a materialize command addresses this particular view it will load its dependencies from a different enviroment or even cluster. In particular it will transform its dependencies using a [distcp transformation](https://github.com/ottogroup/schedoscope/wiki/DistCp-Transformation) copying data from a configured environment/ hadoop cluster.
+Schedoscope has a development mode which assist you in testing views in a dev environment. The feature allows you mark a view for in-development. If a materialize command addresses this particular view it will load its dependencies from a different Schedoscope environment or even cluster. In particular, it will transform its dependencies using a [distcp transformation](https://github.com/ottogroup/schedoscope/wiki/DistCp-Transformation) copying data from a configured environment/ hadoop cluster.
+
+This way, developers can get realistic data into a test environment easily. It relieves them from the problem of tracing down all required stage data for their test setup only to get Schedoscope materialize the views they are really interested in.
 
 ## Usage
 
-The development mode is enabled and configured via the `schedoscope.conf`. Check [Schedoscope Configuration](https://github.com/ottogroup/schedoscope/wiki/Configuring-Schedoscope) for more information. 
+The development mode is enabled and configured via `schedoscope.conf`. Check [Schedoscope Configuration](https://github.com/ottogroup/schedoscope/wiki/Configuring-Schedoscope) for more information. 
 ```
 schedoscope {
 
@@ -45,16 +47,15 @@ schedoscope {
 
 }
 ``` 
-The `viewUrl` marks the view under development. The remaining settings help schedoscope to determine the location of views in the remote schedoscope instance you wan't to copy from. In principle you can copy these values from the  schedoscop.conf of the instance you wan't to get data from.
+The `viewUrl` marks the view under development. The remaining settings help schedoscope to determine the location of views in the remote schedoscope instance you want to copy from. In principle you can copy these values from the  schedoscop.conf of the instance you want to get data from.
 
 ## Trigger distcp via ssh
 
-In some cases the namenode of the production cluster is not accessible from the dev environment. In this case the distcp command can be executed via ssh. Provided the prod cluster has access to the namenodes of your dev cluster. At the moment all authentication is done via Kerberos including ssh. 
+In some cases, the namenode of the production cluster is not accessible from the dev environment. In this case, the distcp command can be executed via ssh provided the prod cluster has access to the namenodes of your dev cluster. At the moment, all authentication is done via Kerberos including ssh. 
 
 > **Note**: Ensure the target host for ssh is included in the known_hosts.
 
-The feature can by enbled by extending the previous
-configuration:
+The feature can by enabled by extending the previous configuration:
 
 ```
   development {
