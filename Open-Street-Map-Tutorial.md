@@ -75,7 +75,7 @@ Let's get started:
 5. Go into directory `schedoscope` and build the project:
 
          [cloudera@quickstart ~]$ cd ~/schedoscope
-         [cloudera@quickstart schedoscope]$ MAVEN_OPTS="-Xmx1G" mvn install -DskipTests
+         [cloudera@quickstart schedoscope]$ MAVEN_OPTS="-XX:MaxPermSize=512m -Xmx1G" mvn install -DskipTests
 
 
 ## Watching Schedoscope work
