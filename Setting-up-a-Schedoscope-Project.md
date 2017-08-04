@@ -21,35 +21,28 @@ In real-world production deployment scenarios, you should probably follow a diff
             <dependency>
                 <groupId>schedoscope</groupId>
                 <artifactId>schedoscope-core</artifactId>
-                <version>0.8.7</version>
+                <version>0.8.9</version>
             </dependency>
 
             <!-- If you need Oozie transformations, add the following dependency -->
             <dependency>
                 <groupId>schedoscope</groupId>
                 <artifactId>schedoscope-transformation-oozie</artifactId>
-                <version>0.8.7</version>
+                <version>0.8.9</version>
             </dependency>
 
             <!-- If you need Pig transformations, add the following dependency -->
             <dependency>
                 <groupId>schedoscope</groupId>
                 <artifactId>schedoscope-transformation-pig</artifactId>
-                <version>0.8.7</version>
-            </dependency>
-
-            <!-- If you need Shell transformations, add the following dependency -->
-            <dependency>
-                <groupId>schedoscope</groupId>
-                <artifactId>schedoscope-transformation-shell</artifactId>
-                <version>0.8.7</version>
+                <version>0.8.9</version>
             </dependency>
 
             <!-- If you need Spark transformations, add the following dependency -->
             <dependency>
                 <groupId>schedoscope</groupId>
                 <artifactId>schedoscope-transformation-spark</artifactId>
-                <version>0.8.7</version>
+                <version>0.8.9</version>
             </dependency>
 
             <dependency>
@@ -70,7 +63,7 @@ In real-world production deployment scenarios, you should probably follow a diff
             <dependency>
                 <groupId>minioozie</groupId>
                 <artifactId>minioozie</artifactId>
-                <version>1.2.3</version>
+                <version>1.2.4</version>
                 <scope>test</scope>
             </dependency>
         </dependencies>
@@ -113,20 +106,20 @@ In real-world production deployment scenarios, you should probably follow a diff
                     <groupId>net.alchim31.maven</groupId>
                     <artifactId>scala-maven-plugin</artifactId>
                     <version>3.2.2</version>
+                    <executions>
+                        <execution>
+                            <goals>
+                                <goal>compile</goal>
+                                <goal>testCompile</goal>
+                                <goal>doc-jar</goal>
+                            </goals>
+                        </execution>
+                    </executions>
                     <configuration>
-                        <recompileMode>incremental</recompileMode>
-                        <args>
-                            <arg>-target:jvm-1.7</arg>
-                        </args>
-                        <javacArgs>
-                            <javacArg>-source</javacArg>
-                            <javacArg>1.7</javacArg>
-                            <javacArg>-target</javacArg>
-                            <javacArg>1.7</javacArg>
-                        </javacArgs>
+                        <scalaVersion>2.10.6</scalaVersion>
                     </configuration>
-                </plugin>
-                <plugin>
+                  </plugin>
+                  <plugin>
                     <groupId>org.scalatest</groupId>
                     <artifactId>scalatest-maven-plugin</artifactId>
                     <version>1.0</version>
