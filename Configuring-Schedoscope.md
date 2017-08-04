@@ -24,1332 +24,1272 @@ For an example of how to override these settings, you can also take a look at th
 
 ## `reference.conf` (`schedoscope-conf`)
 
-    #
-    # Schedoscope configuration properties and default values
-    #
+	#
+	# Schedoscope configuration properties and default values
+	#
 
-    schedoscope {
+	schedoscope {
 
-      #
-      # Basic settings
-      #
+	  #
+	  # Basic settings
+	  #
 
-      app {
+	  app {
 
-        #
-        # The environment name of your Schedoscope instance. This allows you to run
-        # multiple instances of schedoscope, such as for development, testing or
-        # production but also for different applications / datawarehouses.
-        #
-        # The environment impacts the default database and partition path naming
-        # schemes.
-        #
-        # Common environment names are: dev, int, prod
-        #
+	    #
+	    # The environment name of your Schedoscope instance. This allows you to run
+	    # multiple instances of schedoscope, such as for development, testing or
+	    # production but also for different applications / datawarehouses.
+	    #
+	    # The environment impacts the default database and partition path naming
+	    # schemes.
+	    #
+	    # Common environment names are: dev, int, prod
+	    #
 
-        environment = "dev"
+	    environment = "dev"
 
-        #
-        # View augmentor (a class extending
-        # org.schedoscope.dsl.views.ViewUrlParser.ParsedViewAugmentor)
-        # to use for dynamic view instantiation via the view pattern URL scheme.
-        # This can be used to modify instantiated views in application-specific
-        # ways outside of view pattern URLs. Should rarely need change.
-        #
+	    #
+	    # View augmentor (a class extending
+	    # org.schedoscope.dsl.views.ViewUrlParser.ParsedViewAugmentor)
+	    # to use for dynamic view instantiation via the view pattern URL scheme.
+	    # This can be used to modify instantiated views in application-specific
+	    # ways outside of view pattern URLs. Should rarely need change.
+	    #
 
-        parsedViewAugmentorClass = "org.schedoscope.dsl.views.NoAugmentation"
-      }
+	    parsedViewAugmentorClass = "org.schedoscope.dsl.views.NoAugmentation"
+	  }
 
-      #
-      # Settings with regard to scheduling logic
-      #
+	  #
+	  # Settings with regard to scheduling logic
+	  #
 
-      scheduler {
+	  scheduler {
 
-        #
-        # The earliest date to consider for MonthlyParameterization or
-        # DailyParameterization view traits. Should be the earliest day you have
-        # data for your application to avoid any needless no-data overhead.
-        #
+	    #
+	    # The earliest date to consider for MonthlyParameterization or
+	    # DailyParameterization view traits. Should be the earliest day you have
+	    # data for your application to avoid any needless no-data overhead.
+	    #
 
-        earliestDay = "2013-12-01"
+	    earliestDay = "2013-12-01"
 
-        #
-        # The latest date to consider for MonthlyParameterization or
-        # DailyParameterization view traits. Should usually be "now", but can be
-        # reduced to a fixed date, for example in testing environments.
-        #
+	    #
+	    # The latest date to consider for MonthlyParameterization or
+	    # DailyParameterization view traits. Should usually be "now", but can be
+	    # reduced to a fixed date, for example in testing environments.
+	    #
 
-        latestDay = "now"
+	    latestDay = "now"
 
 
-        #
-        # Various timeouts to obey
-        #
+	    #
+	    # Various timeouts to obey
+	    #
 
-        timeouts {
+	    timeouts {
 
-          #
-          # Timeout waiting for metastore operations
-          #
+	      #
+	      # Timeout waiting for metastore operations
+	      #
 
-          schema = 1 hour
+	      schema = 30 minutes
 
 
-          #
-          # Timeout waiting for scheduling command to return
-          #
+	      #
+	      # Timeout waiting for scheduling command to return
+	      #
 
-          schedulingCommand = 1 hour
-        }
+	      schedulingCommand = 30 minutes
+	    }
 
-       #
-       # Registered listeners for view scheduling state changes
-       #
-       
-       viewSchedulingListeners = ["org.schedoscope.scheduler.listeners.ViewSchedulingMonitor"]
+	    #
+	    # Registered listeners for view scheduling state changes
+	    #
 
-      }
+	    viewSchedulingListeners = ["org.schedoscope.scheduler.listeners.ViewSchedulingMonitor"]
 
-      #
-      # Configuration properties with regard Schedoscope's REST web service API.
-      # Used for both Schedoscope server and the Schedoscope client tool.
-      #
+	  }
 
-      webservice {
+	  #
+	  # Configuration properties with regard Schedoscope's REST web service API.
+	  # Used for both Schedoscope server and the Schedoscope client tool.
+	  #
 
+	  webservice {
 
-        #
-        # Host where Schedoscope instance is running
-        #
 
-        host = "localhost"
+	    #
+	    # Host where Schedoscope instance is running
+	    #
 
-        #
-        # Port on which the Schedoscope web service listens for connections
-        #
+	    host = "localhost"
 
-        port = 20698
+	    #
+	    # Port on which the Schedoscope web service listens for connections
+	    #
 
-        #
-        # Directory for storing static web service resources
-        #
+	    port = 20698
 
-        resourceDirectory = "www"
+	    #
+	    # Directory for storing static web service resources
+	    #
 
-        #
-        # Number of webservice actors to answer requests.
-        #
+	    resourceDirectory = "www"
 
-        concurrency = 5
-      }
+	    #
+	    # Number of webservice actors to answer requests.
+	    #
 
+	    concurrency = 5
+	  }
 
-      #
-      # Kerberos-related settings
-      #
 
-      kerberos {
+	  #
+	  # Kerberos-related settings
+	  #
 
-        #
-        # The kerberos principal required for access to the Metastore
-        # E.g.: hive/somemachine@SOMEDOMAIN.COM
-        #
-        principal = ""
-      }
+	  kerberos {
 
-      #
-      # Settings related to core Hadoop
-      #
+	    #
+	    # The kerberos principal required for access to the Metastore
+	    # E.g.: hive/somemachine@SOMEDOMAIN.COM
+	    #
+	    principal = ""
+	  }
 
-      hadoop {
+	  #
+	  # Settings related to core Hadoop
+	  #
 
-        #
-        # Address and port of the YARN resource manager. Note that any locally configured Hadoop environment
-        # takes precedence.
-        #
+	  hadoop {
 
-        resourceManager = "localhost:8032"
+	    #
+	    # Address and port of the YARN resource manager. Note that any locally configured Hadoop environment
+	    # takes precedence.
+	    #
 
-        #
-        # Address and port of the HDFS namenode. Note that any locally configured Hadoop environment
-        # takes precedence.
-        #
+	    resourceManager = "localhost:8032"
 
-        nameNode = "localhost:8020"
+	    #
+	    # Address and port of the HDFS namenode. Note that any locally configured Hadoop environment
+	    # takes precedence.
+	    #
 
-        #
-        # HDFS URI
-        #
+	    nameNode = "localhost:8020"
 
-        hdfs = "hdfs://localhost:8020"
+	    #
+	    # HDFS URI
+	    #
 
-        #
-        # Schedoscope stores view data by default below this root folder.
-        #
+	    hdfs = "hdfs://localhost:8020"
 
-        viewDataHdfsRoot = "/hdp"
-      }
+	    #
+	    # Schedoscope stores view data by default below this root folder.
+	    #
 
+	    viewDataHdfsRoot = "/hdp"
+	  }
 
-      #
-      # Settings related to the Hive metastore
-      #
 
-      metastore {
+	  #
+	  # Settings related to dev environment
+	  #
 
-        #
-        # Thrift URI to metastore service
-        #
-        metastoreUri = "thrift://localhost:9083"
+	  development {
 
-        #
-        # Hive JDBC URL to connect to Hive Server 2
-        #
+	    #
+	    # Enables the development feature
+	    #
+	    enabled = false
 
-        jdbcUrl = "jdbc:hive2://localhost:10000/default"
+	    #
+	    # Adress of the production namenode
+	    #
+	    prodNameNode = "locahost:8020"
 
-        #
-        # Path to hive config files on your cluster
-        #
+	    #
+	    # The environment under prod
+	    #
+	    prodEnv = "prod"
 
-        hiveConfDir = "/etc/hive/conf/"
+	    #
+	    # Hdfs root on prod
+	    #
+	    prodViewDataHdfsRoot = "/hdp"
 
-        #
-        # Number of parallel connections to use for schema- and partition creation
-        # via the Hive metastore
-        #
+	    #
+	    # Enables the usage of ssh to run the distcp on a remote machine
+	    #
+	    sshEnabled = false
 
-        concurrency = 5
+	    #
+	    # Ssh to this machine. Only needed if ssh is enabled
+	    #
+	    sshTarget = ""
 
-        #
-        # Number of partitions to put into a batch for each connection when
-        # creating partitions
-        #
+	    #
+	    # View under development i.e. the view which dependencies will be stubbed
+	    # by loading data from the prod environment.
+	    # e.g.: schedoscope.example.osm.datamart/ShopProfiles
+	    #
+	    viewUrl = ""
 
-        writeBatchSize = 2500
+	  }
 
-        #
-        # Number of partitions to read in batch with each request on each
-        # connection
-        #
+	  #
+	  # Settings related to the Hive metastore
+	  #
 
-        readBatchSize = 10000
-      }
+	  metastore {
 
-      #
-      # Settings concerning automatic logic change detection
-      #
+	    #
+	    # Thrift URI to metastore service
+	    #
+	    metastoreUri = "thrift://localhost:9083"
 
-      versioning {
+	    #
+	    # Hive JDBC URL to connect to Hive Server 2
+	    #
 
-        #
-        # Compute transformation version checksums and detect need for
-        # rematerialization based on those checksums. Should be kept as is.
-        #
+	    jdbcUrl = "jdbc:hive2://localhost:10000/default"
 
-        transformations = true
-      }
+	    #
+	    # Path to hive config files on your cluster
+	    #
 
-      #
-      # Number of retries for transformations before view state is changed to
-      # failed.
-      #
+	    hiveConfDir = "/etc/hive/conf/"
 
-      action.retry = 5
+	    #
+	    # Number of parallel connections to use for schema- and partition creation
+	    # via the Hive metastore
+	    #
 
-      #
-      # Setting concerning the usage of external dependencies
-      #
+	    concurrency = 5
 
-      external-dependencies {
+	    #
+	    # Back-off slot time (millis) for Actors dealing with metastore
+	    #
+	    actor-backoff-slot-time = 20000
 
-        #
-        # This setting allows you to use external dependencies and operate several schedoscope instances in conjunction.
-        #
+	    #
+	    # Back-off minimum constant delay (millis) for Actors dealing with metastore
+	    #
+	    actor-backoff-minimum-delay = 20000
 
-        enabled = false
+	    #
+	    # Number of partitions to put into a batch for each connection when
+	    # creating partitions
+	    #
 
-        #
-        # A list of prefixes of packages with internal views. Every package not starting with a string in this list
-        # will be treated as external and can not be referenced from the client or used as dependency if not flagged as
-        # exernal
-        #
+	    writeBatchSize = 2500
 
-        home = ["${env}.test.datahub"]
+	    #
+	    # Number of partitions to read in batch with each request on each
+	    # connection
+	    #
 
-        #
-        # Toggles checks whether internal views are used as external views and vice versa
-        #
+	    readBatchSize = 10000
+	  }
 
-        checks = true
-      }
+	  #
+	  # Settings concerning automatic logic change detection
+	  #
 
-      #
-      # Default settings for exportTo() exporters.
-      #
+	  versioning {
 
-      export {
+	    #
+	    # Compute transformation version checksums and detect need for
+	    # rematerialization based on those checksums. Should be kept as is.
+	    #
 
-        #
-        # Export settings for all export types
-        #
+	    transformations = true
+	  }
 
-        salt = "vD75MqvaasIlCf7H"
+	  #
+	  # Number of retries for transformations before view state is changed to
+	  # failed.
+	  #
 
-        #
-        # JDBC exporter settings.
-        #
+	  action.retry = 5
 
-        jdbc {
+	  #
+	  # Setting concerning the usage of external dependencies
+	  #
 
-          #
-          # Number of reducers to use for parallel writing to JDBC.
-          #
+	  external-dependencies {
 
-          numberOfReducers = 10
+	    #
+	    # This setting allows you to use external dependencies and operate several schedoscope instances in conjunction.
+	    #
 
-          #
-          # Batch size for insert statements to use
-          #
+	    enabled = false
 
-          insertBatchSize = 10000
+	    #
+	    # A list of prefixes of packages with internal views. Every package not starting with a string in this list
+	    # will be treated as external and can not be referenced from the client or used as dependency if not flagged as
+	    # exernal
+	    #
 
-          #
-          # Storage engine to use (in case of MySQL JDBC targets)
-          #
+	    home = ["${env}.test.datahub"]
 
-          storageEngine = "InnoDB"
+	    #
+	    # Toggles checks whether internal views are used as external views and vice versa
+	    #
 
-        }
+	    checks = true
+	  }
 
-        #
-        # Redis exporter.
-        #
+	  #
+	  # Default settings for exportTo() exporters.
+	  #
 
-        redis {
+	  export {
 
-          #
-          # Number of reducers to use for parallel writing to Redis.
-          #
+	    #
+	    # Export settings for all export types
+	    #
 
-          numberOfReducers = 10
+	    salt = "vD75MqvaasIlCf7H"
 
-          #
-          # Usage of pipeline mode for writing to Redis.
-          #
+	    #
+	    # JDBC exporter settings.
+	    #
 
-          usePipelineMode = false
+	    jdbc {
 
-          #
-          # Batch size for Redis pipeline mode
-          #
+	      #
+	      # Number of reducers to use for parallel writing to JDBC.
+	      #
 
-          insertBatchSize = 10000
+	      numberOfReducers = 10
 
-        }
+	      #
+	      # Batch size for insert statements to use
+	      #
 
-        #
-        # Kafka exporter
-        #
+	      insertBatchSize = 10000
 
-        kafka {
+	      #
+	      # Storage engine to use (in case of MySQL JDBC targets)
+	      #
 
-          #
-          # Number of reducer to use for parallel writing to Kafka.
-          #
+	      storageEngine = "InnoDB"
 
-          numberOfReducers = 10
+	    }
 
-        }
+	    #
+	    # Redis exporter.
+	    #
 
-        #
-        # Ftp exporter
-        #
+	    redis {
 
-        ftp {
+	      #
+	      # Number of reducers to use for parallel writing to Redis.
+	      #
 
-          #
-          # Number of reducers to use for parallel exporting to a (S)Ftp Server.
-          #
+	      numberOfReducers = 10
 
-          numberOfReducers = 2
+	      #
+	      # Usage of pipeline mode for writing to Redis.
+	      #
 
-        }
-      }
+	      usePipelineMode = false
 
-      #
-      # Metascope related settings
-      #
+	      #
+	      # Batch size for Redis pipeline mode
+	      #
 
-      metascope {
+	      insertBatchSize = 10000
 
-        #
-        # Metascope webservice port
-        #
+	    }
 
-        port = 8080
+	    #
+	    # Kafka exporter
+	    #
 
-        #
-        # Configure authentication method
-        #
+	    kafka {
 
-        auth {
+	      #
+	      # Number of reducer to use for parallel writing to Kafka.
+	      #
 
-          #
-          # Possible methods = ["simple", "ldap"]
-          # simple: custom user management
-          # ldap: external ldap directory is used for authentication
-          #
+	      numberOfReducers = 10
 
-          authentication = "simple"
+	    }
 
-          #
-          # ldap settings
-          #
+	    #
+	    # Ftp exporter
+	    #
 
-          ldap {
+	    ftp {
 
-            #
-            # ldap server url
-            #
+	      #
+	      # Number of reducers to use for parallel exporting to a (S)Ftp Server.
+	      #
 
-            url = ""
+	      numberOfReducers = 2
 
-            #
-            #	ldap manager dn
-            #
+	    }
+	  }
 
-            managerDn = ""
+	  #
+	  # Metascope related settings
+	  #
 
-            #
-            # ldap manager password
-            #
+	  metascope {
 
-            managerPassword = ""
+	    #
+	    # Metascope webservice port
+	    #
 
-            #
-            # ldap user dn pattern
-            #
+	    port = 8080
 
-            userDnPattern = ""
+	    #
+	    # The Schedoscope instance(s) webservice to retrieve the metadata from
+	    #
 
-            #
-            # ldap group search base
-            #
+	    schedoscope-instances = [
+	      {
+		id = "schedoscope-1"
+		host = "localhost"
+		port = 20698
+	      }
+	    ]
 
-            groupSearchBase = ""
+	    #
+	    # Configure authentication method
+	    #
 
-            #
-            # Allowed groups to access Metascope
-            #
+	    auth {
 
-            allowedGroups = ""
+	      #
+	      # Possible methods = ["simple", "ldap"]
+	      # simple: custom user management
+	      # ldap: external ldap directory is used for authentication
+	      #
 
-            #
-            #	Admin group(s): User will have admin rights
-            #
+	      authentication = "simple"
 
-            adminGroups = ""
+	      #
+	      # ldap settings
+	      #
 
-          }
+	      ldap {
 
-        }
+		#
+		# ldap server url
+		#
 
-        #
-        # Database which is used as the metadata repository.
-        # Default: embedded Apache Derby instance, which creates a local repository in the metascope directory ('.../metascope/repository')
-        #
+		url = ""
 
-        repository {
+		#
+		#	ldap manager dn
+		#
 
-          #
-          # JDBC URL to database server
-          #
+		managerDn = ""
 
-          url = "jdbc:derby:{metascope.dir}/repository;create=true"
+		#
+		# ldap manager password
+		#
 
-          #
-          # database user
-          #
+		managerPassword = ""
 
-          user = "sa"
+		#
+		# ldap user dn pattern
+		#
 
-          #
-          # users password
-          #
+		userDnPattern = ""
 
-          password = ""
+		#
+		# ldap group search base
+		#
 
-          #
-          # Dialect to use to talk to database. For further information, visit:
-          # http://docs.jboss.org/hibernate/orm/3.5/javadocs/org/hibernate/dialect/package-summary.html
-          #
+		groupSearchBase = ""
 
-          dialect = "org.hibernate.dialect.DerbyTenSevenDialect"
-        }
+		#
+		# Allowed groups to access Metascope
+		#
 
-        #
-        # Settigns relataed to the Apache Solr instance
-        #
+		allowedGroups = ""
 
-        solr {
+		#
+		#	Admin group(s): User will have admin rights
+		#
 
-          #
-          # URL to Solr instance.
-          # Default: embedded Apache Solr instance, which creates a local index in the metascope directory ('.../metascope/solr')
-          #
+		adminGroups = ""
 
-          url = "{metascope.dir}/solr"
-        }
+	      }
 
-        #
-        # General settings concerning logging (via SLF4J)
-        #
+	    }
 
-        logging {
+	    #
+	    # Database which is used as the metadata repository.
+	    # Default: embedded Apache Derby instance, which creates a local repository in the metascope directory ('.../metascope/repository')
+	    #
 
-          #
-          # Path to logfile
-          #
+	    repository {
 
-          logfile = "{metascope.dir}/logs/metascope-service.log"
+	      #
+	      # JDBC URL to database server
+	      #
 
-          #
-          # Log level granularity
-          #
+	      url = "jdbc:h2:{metascope.dir}/repository;MODE=MySQL;CREATE=TRUE"
 
-          loglevel = "DEBUG"
-        }
+	      #
+	      # database user
+	      #
 
-      }
+	      user = "sa"
 
-      #
-      # Driver settings for the different transformation types.
-      #
+	      #
+	      # users password
+	      #
 
-      transformations = {
+	      password = "sa"
 
-        noop: {
-          #
-          # Class implementing the NoOp driver
-          #
-          driverClassName = "org.schedoscope.scheduler.driver.NoOpDriver"
+	      #
+	      # Dialect to use to talk to database. For further information, visit:
+	      # http://docs.jboss.org/hibernate/orm/3.5/javadocs/org/hibernate/dialect/package-summary.html
+	      #
 
-          #
-          # ignored
-          #
-          location = "/tmp/schedoscope/noop/"
+	      dialect = "org.hibernate.dialect.H2Dialect"
+	    }
 
-          #
-          # concurrency for NoOp transformations
-          #
-          concurrency = 5
+	    #
+	    # Settigns relataed to the Apache Solr instance
+	    #
 
-          #
-          # Timeout for NoOp transformations.
-          #
+	    solr {
 
-          timeout = 1 day
+	      #
+	      # URL to Solr instance.
+	      # Default: embedded Apache Solr instance, which creates a local index in the metascope directory ('.../metascope/solr')
+	      #
 
-          #
-          # The handlers being notified after each driver run has
-          # finished (succeeded or failed). These must implement the
-          # trait org.schedoscope.scheduler.driver.DriverRunCompletionHandler
-          #
+	      url = "{metascope.dir}/solr"
+	    }
 
-          driverRunCompletionHandlers = ["org.schedoscope.scheduler.driver.DoNothingCompletionHandler"]
+	    #
+	    # General settings concerning logging (via SLF4J)
+	    #
 
-        }
+	    logging {
 
-        #
-        # Settings for Hive transformations
-        #
+	      #
+	      # Path to logfile
+	      #
 
-        hive: {
+	      logfile = "{metascope.dir}/logs/metascope-service.log"
 
-          #
-          # Class implementing the Hive driver
-          #
+	      #
+	      # Log level granularity
+	      #
 
-          driverClassName = "org.schedoscope.scheduler.driver.HiveDriver"
+	      loglevel = "DEBUG"
+	    }
 
-          #
-          # Location where to put Hive UDFS in HDFS
-          #
+	  }
 
-          location = "/tmp/schedoscope/hive/"
+	  #
+	  # Driver settings for the different transformation types.
+	  #
 
-          #
-          # Comma-separated list of directories where additional UDF library
-          # jars can be found that are to be put onto HDFS when launching
-          # Schedoscope.
-          #
+	  transformations = {
 
-          libDirectory = ""
+	    noop: {
+	      #
+	      # Class implementing the NoOp driver
+	      #
+	      driverClassName = "org.schedoscope.scheduler.driver.NoOpDriver"
 
-          #
-          # Ignored
-          #
+	      #
+	      # ignored
+	      #
+	      location = "/tmp/schedoscope/noop/"
 
-          url = ""
+	      #
+	      # concurrency for NoOp transformations
+	      #
+	      concurrency = 5
 
-          #
-          # Do not change. Hive UDF jars should not be unpacked in HDFS.
-          #
+	      #
+	      # Back-off slot time (millis) for Driver Actor responsible
+	      #
+	      driver-actor-backoff-slot-time = 200
 
-          unpack = false
+	      #
+	      # Back-off minimum constant delay (millis) for Driver Actor responsible
+	      #
+	      driver-actor-backoff-minimum-delay = 100
 
-          #
-          # Number of parallel Driver actors to use for executing Hive
-          # transformations
-          #
+	      #
+	      # Timeout for NoOp transformations.
+	      #
 
-          concurrency = 10
+	      timeout = 1 day
 
-          #
-          # Timeout for Hive transformations.
-          #
+	      #
+	      # The handlers being notified after each driver run has
+	      # finished (succeeded or failed). These must implement the
+	      # trait org.schedoscope.scheduler.driver.DriverRunCompletionHandler
+	      #
 
-          timeout = 1 day
+	      driverRunCompletionHandlers = ["org.schedoscope.scheduler.driver.DoNothingCompletionHandler"]
 
-          #
-          # The handlers being notified after each driver run has
-          # finished (succeeded or failed). These must implement the
-          # trait org.schedoscope.scheduler.driver.DriverRunCompletionHandler
-          #
+	    }
 
-          driverRunCompletionHandlers = ["org.schedoscope.scheduler.driver.DoNothingCompletionHandler"]
+	    #
+	    # Settings for Hive transformations
+	    #
 
-        },
+	    hive: {
 
-        #
-        # Settings for MapReduce transformations
-        #
+	      #
+	      # Class implementing the Hive driver
+	      #
 
-        mapreduce: {
+	      driverClassName = "org.schedoscope.scheduler.driver.HiveDriver"
 
-          #
-          # Class implementing the Mapreduce driver
-          #
+	      #
+	      # Location where to put Hive UDFS in HDFS
+	      #
 
-          driverClassName = "org.schedoscope.scheduler.driver.MapreduceDriver"
+	      location = "/tmp/schedoscope/hive/"
 
-          #
-          # Ignored.
-          #
+	      #
+	      # Comma-separated list of directories where additional UDF library
+	      # jars can be found that are to be put onto HDFS when launching
+	      # Schedoscope.
+	      #
 
-          location = "/tmp/schedoscope/mapreduce/"
+	      libDirectory = ""
 
+	      #
+	      # Ignored
+	      #
 
-          #
-          # Ignored.
-          #
+	      url = ""
 
-          libDirectory = ""
+	      #
+	      # Do not change. Hive UDF jars should not be unpacked in HDFS.
+	      #
 
-          #
-          # Ignored.
-          #
+	      unpack = false
 
-          url = ""
+	      #
+	      # Number of parallel Driver actors to use for executing Hive
+	      # transformations
+	      #
 
-          #
-          # Ignored
-          #
+	      concurrency = 10
 
-          unpack = false
+	      #
+	      # Back-off slot time (millis) for Driver Actor responsible
+	      #
+	      driver-actor-backoff-slot-time = 5000
 
-          #
-          # Number of parallel Driver actors to use for executing MapReduce
-          # transformations
-          #
+	      #
+	      # Back-off minimum constant delay (millis) for Driver Actor responsible
+	      #
+	      driver-actor-backoff-minimum-delay = 3000
 
-          concurrency = 10
+	      #
+	      # Timeout for Hive transformations.
+	      #
 
-          #
-          # Timeout for MapReduce transformations
-          #
+	      timeout = 1 day
 
-          timeout = 1 day
+	      #
+	      # The handlers being notified after each driver run has
+	      # finished (succeeded or failed). These must implement the
+	      # trait org.schedoscope.scheduler.driver.DriverRunCompletionHandler
+	      #
 
-          #
-          # The handlers being notified after each driver run has
-          # finished (succeeded or failed). These must implement the
-          # trait org.schedoscope.scheduler.driver.DriverRunCompletionHandler
-          #
+	      driverRunCompletionHandlers = ["org.schedoscope.scheduler.driver.DoNothingCompletionHandler"]
 
-          driverRunCompletionHandlers = ["org.schedoscope.scheduler.driver.DoNothingCompletionHandler"]
+	    },
 
-        },
+	    #
+	    # Settings for MapReduce transformations
+	    #
 
-        #
-        # File system driver settings
-        #
+	    mapreduce: {
 
-        filesystem: {
+	      #
+	      # Class implementing the Mapreduce driver
+	      #
 
-          #
-          # Class implementing the FileSystem driver
-          #
+	      driverClassName = "org.schedoscope.scheduler.driver.MapreduceDriver"
 
-          driverClassName = "org.schedoscope.scheduler.driver.FilesystemDriver"
+	      #
+	      # Ignored.
+	      #
 
-          #
-          # Number of parallel Driver actors to use for executing file system
-          # transformations
-          #
+	      location = "/tmp/schedoscope/mapreduce/"
 
-          concurrency = 1
 
-          #
-          # Ignored.
-          #
+	      #
+	      # Ignored.
+	      #
 
-          location = "/tmp/schedoscope/filesystem/"
+	      libDirectory = ""
 
-          #
-          # Ignored
-          #
+	      #
+	      # Ignored.
+	      #
 
-          libDirectory = ""
+	      url = ""
 
-          #
-          # Ignored
-          #
+	      #
+	      # Ignored
+	      #
 
-          url = ""
+	      unpack = false
 
-          #
-          # Ignored
-          #
+	      #
+	      # Number of parallel Driver actors to use for executing MapReduce
+	      # transformations
+	      #
 
-          unpack = false
+	      concurrency = 10
 
-          #
-          # Timeout for file system transformations
-          #
+	      #
+	      # Back-off slot time (millis) for Driver Actor responsible
+	      #
+	      driver-actor-backoff-slot-time = 5000
 
-          timeout = 1 hour
+	      #
+	      # Back-off minimum constant delay (millis) for Driver Actor responsible
+	      #
+	      driver-actor-backoff-minimum-delay = 3000
 
-          #
-          # The handlers being notified after each driver run has
-          # finished (succeeded or failed). These must implement the
-          # trait org.schedoscope.scheduler.driver.DriverRunCompletionHandler
-          #
+	      #
+	      # Timeout for MapReduce transformations
+	      #
 
-          driverRunCompletionHandlers = ["org.schedoscope.scheduler.driver.DoNothingCompletionHandler"]
+	      timeout = 1 day
 
-        },
+	      #
+	      # The handlers being notified after each driver run has
+	      # finished (succeeded or failed). These must implement the
+	      # trait org.schedoscope.scheduler.driver.DriverRunCompletionHandler
+	      #
 
-        #
-        # Sequence driver settings
-        #
+	      driverRunCompletionHandlers = ["org.schedoscope.scheduler.driver.DoNothingCompletionHandler"]
 
-        seq: {
+	    },
 
-          #
-          # Class implementing the Seq driver
-          #
+	    #
+	    # File system driver settings
+	    #
 
-          driverClassName = "org.schedoscope.scheduler.driver.SeqDriver"
+	    filesystem: {
 
-          #
-          # Number of parallel Driver actors to use for executing seq
-          # transformations
-          #
+	      #
+	      # Class implementing the FileSystem driver
+	      #
 
-          concurrency = 10
+	      driverClassName = "org.schedoscope.scheduler.driver.FilesystemDriver"
 
-          #
-          # Ignored.
-          #
+	      #
+	      # Number of parallel Driver actors to use for executing file system
+	      # transformations
+	      #
 
-          location = "/tmp/schedoscope/seq/"
+	      concurrency = 1
 
-          #
-          # Ignored
-          #
+	      #
+	      # Back-off slot time (millis) for Driver Actor responsible
+	      #
+	      driver-actor-backoff-slot-time = 200
 
-          libDirectory = ""
+	      #
+	      # Back-off minimum constant delay (millis) for Driver Actor responsible
+	      #
+	      driver-actor-backoff-minimum-delay = 100
 
-          #
-          # Ignored
-          #
+	      #
+	      # Ignored.
+	      #
 
-          url = ""
+	      location = "/tmp/schedoscope/filesystem/"
 
-          #
-          # Ignored
-          #
+	      #
+	      # Ignored
+	      #
 
-          unpack = false
+	      libDirectory = ""
 
-          #
-          # Timeout for seq transformations
-          #
+	      #
+	      # Ignored
+	      #
 
-          timeout = 1 day
+	      url = ""
 
-          #
-          # The handlers being notified after each driver run has
-          # finished (succeeded or failed). These must implement the
-          # trait org.schedoscope.scheduler.driver.DriverRunCompletionHandler
-          #
+	      #
+	      # Ignored
+	      #
 
-          driverRunCompletionHandlers = ["org.schedoscope.scheduler.driver.DoNothingCompletionHandler"]
+	      unpack = false
 
-        }
-      }
-    }
+	      #
+	      # Timeout for file system transformations
+	      #
 
-    #
-    # This section covers general Akka settings, in particular concerning the
-    # various dispatchers / threadpools.
-    #
+	      timeout = 1 hour
 
-    akka {
+	      #
+	      # The handlers being notified after each driver run has
+	      # finished (succeeded or failed). These must implement the
+	      # trait org.schedoscope.scheduler.driver.DriverRunCompletionHandler
+	      #
 
-      #
-      # General settings concerning logging (via SLF4J). Logback is given as a
-      # default dependency to Schedoscope so SLF4J via Logback is the default
-      # logging system.
-      #
+	      driverRunCompletionHandlers = ["org.schedoscope.scheduler.driver.DoNothingCompletionHandler"]
 
-      log-config-on-start = off
-      log-dead-letters = off
-      loglevel = "INFO"
-      loggers = ["akka.event.slf4j.Slf4jLogger"]
+	    },
 
-      #
-      # Dispatcher settings
-      #
+	    #
+	    # Sequence driver settings
+	    #
 
-      actor {
+	    seq: {
 
-        guardian-supervisor-strategy = "org.schedoscope.TerminatingStoppingStrategy"
+	      #
+	      # Class implementing the Seq driver
+	      #
 
-        #
-        # Given the variety of component-specific dispatchers used by Schedoscope
-        # we limit the Akka default dispatcher to 4 threads.
-        #
+	      driverClassName = "org.schedoscope.scheduler.driver.SeqDriver"
 
-        default-dispatcher {
-          executor = "thread-pool-executor"
-          type = Dispatcher
+	      #
+	      # Number of parallel Driver actors to use for executing seq
+	      # transformations
+	      #
 
-          thread-pool-executor {
-            core-pool-size-min = 4
-            core-pool-size-factor = 1.0
-            core-pool-size-max = 4
-            task-queue-size = -1
-          }
+	      concurrency = 10
 
-          throughput = 5
-        }
+	      #
+	      # Back-off slot time (millis) for Driver Actor responsible
+	      #
+	      driver-actor-backoff-slot-time = 200
 
+	      #
+	      # Back-off minimum constant delay (millis) for Driver Actor responsible
+	      #
+	      driver-actor-backoff-minimum-delay = 100
 
-        #
-        # Configuration of threads to use for unspecific future calls and
-        # computations.
-        # Again limited.
-        #
+	      #
+	      # Ignored.
+	      #
 
-        future-call-dispatcher {
-          type = Dispatcher
-          executor = "thread-pool-executor"
+	      location = "/tmp/schedoscope/seq/"
 
-          thread-pool-executor {
-            core-pool-size-min = 8
-            core-pool-size-factor = 2.0
-            core-pool-size-max = 8
-            task-queue-size = -1
-          }
+	      #
+	      # Ignored
+	      #
 
-          throughput = 5
-        }
+	      libDirectory = ""
 
+	      #
+	      # Ignored
+	      #
 
-        #
-        # The supervisor / message router for the Metastore-related actors is
-        # assigned to one pinned dispatcher / thread. Should not need to be
-        # changed.
-        #
+	      url = ""
 
-        schema-manager-dispatcher {
-          executor = "thread-pool-executor"
-          type = PinnedDispatcher
-        }
+	      #
+	      # Ignored
+	      #
 
-        #
-        # Threadpool / dispatcher configuration for the actor communicating
-        # with the Metastore for creating / reading tables and partitions. Should
-        # be aligned with the property schedoscope.metastore.concurrency
-        #
+	      unpack = false
 
-        partition-creator-dispatcher {
-          executor = "thread-pool-executor"
-          type = Dispatcher
+	      #
+	      # Timeout for seq transformations
+	      #
 
-          thread-pool-executor {
-            core-pool-size-min = 5
-            core-pool-size-factor = 1.0
-            core-pool-size-max = 5
-            task-queue-size = -1
-          }
+	      timeout = 1 day
 
-          throughput = 5
-        }
+	      #
+	      # The handlers being notified after each driver run has
+	      # finished (succeeded or failed). These must implement the
+	      # trait org.schedoscope.scheduler.driver.DriverRunCompletionHandler
+	      #
 
+	      driverRunCompletionHandlers = ["org.schedoscope.scheduler.driver.DoNothingCompletionHandler"]
 
-        #
-        # The actor logging transformation metadata (version, timestamp) to the
-        # Metastore has one dedicated pinned dispatcher / thread.
-        #
+	    }
 
-        metadata-logger-dispatcher {
-          executor = "thread-pool-executor"
-          type = PinnedDispatcher
-        }
+	    #
+	    # Shell driver settings
+	    #
 
-        #
-        # The actor managing, assigning, and collecting status information about
-        # transformations to execute has one dedicated pinned dispatcher / thread
-        # for reasons of responsiveness.
-        #
+	    shell: {
 
-        transformation-manager-dispatcher {
-          executor = "thread-pool-executor"
-          type = PinnedDispatcher
-        }
+	      #
+	      # Class implementing the Shell driver
+	      #
 
-        #
-        # The actor managing and instantiating view actors for scheduling state
-        # management has one dedicated pinned dispatcher / thread for reasons of
-        # responsiveness.
-        #
+	      driverClassName = "org.schedoscope.scheduler.driver.ShellDriver"
 
-        view-manager-dispatcher {
-          executor = "thread-pool-executor"
-          type = PinnedDispatcher
-        }
+	      #
+	      # Number of parallel Shell Driver actors to use
+	      #
 
-        #
-        # The threadpool / dispatcher used by the view actors for communicating
-        # with each other for view materialization and scheduling.
-        #
+	      concurrency = 1
 
-        views-dispatcher {
-          executor = "fork-join-executor"
-          type = Dispatcher
+	      #
+	      # Back-off slot time (millis) for Driver Actor responsible
+	      #
+	      driver-actor-backoff-slot-time = 200
 
-          fork-join-executor {
-            parallelism-min = 8
-            parallelism-factor = 2.0
-            parallelism-max = 8
-            task-queue-size = -1
-          }
+	      #
+	      # Back-off minimum constant delay (millis) for Driver Actor responsible
+	      #
+	      driver-actor-backoff-minimum-delay = 0
 
-          throughput = 5
-        }
+	      #
+	      # Ignored
+	      #
 
-        #
-        # The threadpool / dispatcher available for the transformation drivers.
-        # As drivers execute transformations asynchronously - either by
-        # communicating with servers like Oozie or the Resource Manager or by
-        # futures, this pool should not need to grow much when increasing
-        # concurrency settings of the various transformations.
-        #
+	      location = "/tmp/schedoscope/shell/"
 
-        driver-dispatcher {
-          executor = "thread-pool-executor"
-          type = Dispatcher
+	      #
+	      # Ignored
+	      #
 
-          thread-pool-executor {
-            core-pool-size-min = 8
-            core-pool-size-factor = 2.0
-            core-pool-size-max = 8
-            task-queue-size = -1
-          }
+	      libDirectory = ""
 
-          throughput = 5
-        }
+	      #
+	      # Ignored
+	      #
 
-        #
-        # Due to API limitations, we can currently only execute file system, Pig,
-        # and Hive transformations asynchronously by employing futures.
-        #
-        # The following threadpool / dispatcher feeds those futures. Hence, it
-        # should grow proportionally with the concurrency settings of the
-        # mentioned transformation types.
-        #
+	      url = ""
 
-        future-driver-dispatcher {
-          type = Dispatcher
-          executor = "thread-pool-executor"
+	      #
+	      # Ignored
+	      #
 
-          thread-pool-executor {
-            core-pool-size-min = 16
-            core-pool-size-factor = 4.0
-            core-pool-size-max = 16
-            task-queue-size = -1
-          }
+	      unpack = false
 
-          throughput = 5
-        }
-      }
-    }
+	      #
+	      # Timeout for Shell transformations
+	      #
 
-    #
-    # The following are a list of "suggestions" for spray settings to use for the
-    # Schedoscope web service and client. They are not automatically pulled
-    # but have to be explicitly set in your application.conf / schedoscope.conf.
-    #
+	      timeout = 1 day
 
-    spray.can {
-      client {
-        parsing {
-          max-content-length = 100m
-        }
+	      #
+	      # The handlers being notified after each driver run has
+	      # finished (succeeded or failed). These must implement the
+	      # trait org.schedoscope.scheduler.driver.DriverRunCompletionHandler
+	      #
 
-        # The time after which an idle connection will be automatically closed.
-        # Set to `infinite` to completely disable idle timeouts.
-        idle-timeout = 1200s
+	      driverRunCompletionHandlers = ["org.schedoscope.scheduler.driver.DoNothingCompletionHandler"]
+	    }
+	  }
+	}
 
-        #  The max time period that a client connection will be waiting for a response
-        #  before triggering a request timeout. The timer for this logic is not started
-        #  until the connection is actually in a state to receive the response, which
-        #  may be quite some time after the request has been received from the
-        #  application!
-        #  There are two main reasons to delay the start of the request timeout timer:
-        #    1. On the host-level API with pipelining disabled:
-        #  If the request cannot be sent immediately because all connections are
-        #  currently busy with earlier requests it has to be queued until a
-        #  connection becomes available.
-        #  2. With pipelining enabled:
-        #    The request timeout timer starts only once the response for the
-        #  preceding request on the connection has arrived.
-        #  Set to `infinite` to completely disable request timeouts.
-        request-timeout = 900s
+	#
+	# This section covers general Akka settings, in particular concerning the 
+	# various dispatchers / threadpools.
+	#
 
-        # The time period within which the TCP connecting process must be completed.
-        # Set to `infinite` to disable.
-        connecting-timeout = 10s
+	akka {
 
-      }
-      server {
-        # If a request hasn't been responded to after the time period set here
-        # a `spray.http.Timedout` message will be sent to the timeout handler.
-        # Set to `infinite` to completely disable request timeouts.
-        request-timeout = 900s
+	  #
+	  # General settings concerning logging (via SLF4J). Logback is given as a
+	  # default dependency to Schedoscope so SLF4J via Logback is the default
+	  # logging system.
+	  #
 
-        # After a `Timedout` message has been sent to the timeout handler and the
-        # request still hasn't been completed after the time period set here
-        # the server will complete the request itself with an error response.
-        # Set to `infinite` to disable timeout timeouts.
-        timeout-timeout = 6s
+	  log-config-on-start = off
+	  log-dead-letters = off
+	  loglevel = "INFO"
+	  loggers = ["akka.event.slf4j.Slf4jLogger"]
 
-        # The time after which an idle connection will be automatically closed.
-        # Set to `infinite` to completely disable idle connection timeouts.
-        idle-timeout = 1200s
+	  #
+	  # Dispatcher settings
+	  #
 
-        # Enables/disables the returning of more detailed error messages to
-        # the client in the error response.
-        # Should be disabled for browser-facing APIs due to the risk of XSS attacks
-        # and (probably) enabled for internal or non-browser APIs.
-        # Note that spray will always produce log messages containing the full
-        # error details.
-        verbose-error-messages = off
+	  actor {
 
-        # Enables/disables the logging of the full (potentially multiple line)
-        # error message to the server logs.
-        # If disabled only a single line will be logged.
-        verbose-error-logging = off
+	    guardian-supervisor-strategy = "org.schedoscope.TerminatingStoppingStrategy"
 
-        # Enables/disables support for statistics collection and querying.
-        # Even though stats keeping overhead is small,
-        # for maximum performance switch off when not needed.
-        stats-support = on
+	    #
+	    # Given the variety of component-specific dispatchers used by Schedoscope
+	    # we limit the Akka default dispatcher to 4 threads.
+	    #
 
-        # Enables/disables automatic back-pressure handling by write buffering and
-        # receive throttling
-        automatic-back-pressure-handling = on
-        back-pressure {
-          # The reciprocal rate of requested Acks per NoAcks. E.g. the default value
-          # '10' means that every 10th write request is acknowledged. This affects the
-          # number of writes each connection has to buffer even in absence of back-pressure.
-          noack-rate = 10
-          # The lower limit the write queue size has to shrink to before reads are resumed.
-          # Use 'infinite' to disable the low-watermark so that reading is resumed instantly
-          # after the next successful write.
-          reading-low-watermark = infinite
-        }
-      }
-    }
+	    default-dispatcher {
+	      executor = "thread-pool-executor"
+	      type = Dispatcher
 
+	      thread-pool-executor {
+		core-pool-size-min = 4
+		core-pool-size-factor = 1.0
+		core-pool-size-max = 4
+		task-queue-size = -1
+	      }
 
-## `reference.conf` (`schedoscope-transformation-oozie`)
+	      throughput = 5
+	    }
 
-If you use Oozie transformations, you will likely want to set up concurrency and the Oozie server URL. Here is the `reference.conf` with the default configs for Oozie:
 
-    #
-    # Oozie transformation settings
-    #
+	    #
+	    # Configuration of threads to use for unspecific future calls and
+	    # computations.
+	    # Again limited.
+	    #
 
-    schedoscope {
+	    future-call-dispatcher {
+	      type = Dispatcher
+	      executor = "thread-pool-executor"
 
-      transformations = {
+	      thread-pool-executor {
+		core-pool-size-min = 8
+		core-pool-size-factor = 2.0
+		core-pool-size-max = 8
+		task-queue-size = -1
+	      }
 
-        oozie: {
+	      throughput = 5
+	    }
 
-          #
-          # Class implementing the Oozie driver
-          #
 
-          driverClassName = "org.schedoscope.scheduler.driver.OozieDriver"
+	    #
+	    # The supervisor / message router for the Metastore-related actors is
+	    # assigned to one pinned dispatcher / thread. Should not need to be
+	    # changed.
+	    #
 
-          #
-          # Where to put Oozie bundles in HDFS
-          #
+	    schema-manager-dispatcher {
+	      executor = "thread-pool-executor"
+	      type = PinnedDispatcher
+	    }
 
-          location = "/tmp/schedoscope/oozie/"
+	    #
+	    # Threadpool / dispatcher configuration for the actor communicating
+	    # with the Metastore for creating / reading tables and partitions. Should
+	    # be aligned with the property schedoscope.metastore.concurrency
+	    #
 
-          #
-          # Comma-separated list of directories where additional Oozie workflow
-          # oozie.bundle jars can be found that are to be put onto HDFS when launching
-          # Schedoscope.
-          #
+	    partition-creator-dispatcher {
+	      executor = "thread-pool-executor"
+	      type = Dispatcher
+	      mailbox-type = "org.schedoscope.scheduler.actors.ManagedActorPriorityMailbox"
 
-          libDirectory = ""
+	      thread-pool-executor {
+		core-pool-size-min = 5
+		core-pool-size-factor = 1.0
+		core-pool-size-max = 5
+		task-queue-size = -1
+	      }
 
-          #
-          # URL of Oozie Server
-          #
+	      throughput = 5
+	    }
 
-          url = "http://localhost:11000/oozie"
 
-          #
-          # Number of parallel Driver actors to use for executing Oozie
-          # transformations
-          #
+	    #
+	    # The actor logging transformation metadata (version, timestamp) to the
+	    # Metastore has one dedicated pinned dispatcher / thread.
+	    #
 
-          concurrency = 10
+	    metadata-logger-dispatcher {
+	      executor = "thread-pool-executor"
+	      type = PinnedDispatcher
+	      mailbox-type = "org.schedoscope.scheduler.actors.ManagedActorPriorityMailbox"
+	    }
 
-          #
-          # Oozie oozie.bundle jars need to be unpacked in HDFS.
-          #
+	    #
+	    # The actor managing, assigning, and collecting status information about
+	    # transformations to execute has one dedicated pinned dispatcher / thread
+	    # for reasons of responsiveness.
+	    #
 
-          unpack = true
+	    transformation-manager-dispatcher {
+	      executor = "thread-pool-executor"
+	      type = PinnedDispatcher
+	    }
 
-          #
-          # Timeout for Oozie transformations
-          #
+	    #
+	    # The actor managing and instantiating view actors for scheduling state
+	    # management has one dedicated pinned dispatcher / thread for reasons of
+	    # responsiveness.
+	    #
 
-          timeout = 1 day
+	    view-manager-dispatcher {
+	      executor = "thread-pool-executor"
+	      type = PinnedDispatcher
+	    }
 
-          #
-          # The handlers being notified after each driver run has
-          # finished (succeeded or failed). These must implement the
-          # trait org.schedoscope.scheduler.driver.DriverRunCompletionHandler
-          #
+	    #
+	    # The threadpool / dispatcher used by the table actors for communicating
+	    # with each other for view materialization and scheduling.
+	    #
 
-          driverRunCompletionHandlers = ["org.schedoscope.scheduler.driver.DoNothingCompletionHandler"]
+	    views-dispatcher {
+	      executor = "fork-join-executor"
+	      type = Dispatcher
 
-        }
+	      fork-join-executor {
+		parallelism-min = 8
+		parallelism-factor = 2.0
+		parallelism-max = 8
+		task-queue-size = -1
+	      }
 
-      }
-    }
+	      throughput = 5
+	    }
 
-## `reference.conf` (`schedoscope-transformation-pig`)
+	    #
+	    # The Router actor managing and instantiating driver actors
+	    # has one dedicated pinned dispatcher / thread for reasons of
+	    # responsiveness.
+	    #
 
-If you use Pig transformations, you will likely want to set up concurrency for this transformation type. Here is the `reference.conf` with the default configs for Pig:
+	    driver-router-dispatcher {
+	      executor = "thread-pool-executor"
+	      type = PinnedDispatcher
+	    }
 
-    #
-    # Pig transformation settings
-    #
+	    #
+	    # The threadpool / dispatcher available for the transformation drivers.
+	    # As drivers execute transformations asynchronously - either by
+	    # communicating with servers like Oozie or the Resource Manager or by
+	    # futures, this pool should not need to grow much when increasing
+	    # concurrency settings of the various transformations.
+	    #
 
-    schedoscope {
+	    driver-dispatcher {
+	      executor = "thread-pool-executor"
+	      type = Dispatcher
+	      mailbox-type = "org.schedoscope.scheduler.actors.ManagedActorPriorityMailbox"
 
-      transformations = {
+	      thread-pool-executor {
+		core-pool-size-min = 8
+		core-pool-size-factor = 2.0
+		core-pool-size-max = 8
+		task-queue-size = -1
+	      }
 
-        pig: {
+	      throughput = 5
+	    }
 
-          #
-          # Class implementing the Pig driver
-          #
+	    #
+	    # Due to API limitations, we can currently only execute file system, Pig,
+	    # and Hive transformations asynchronously by employing futures.
+	    #
+	    # The following threadpool / dispatcher feeds those futures. Hence, it
+	    # should grow proportionally with the concurrency settings of the
+	    # mentioned transformation types.
+	    #
 
-          driverClassName = "org.schedoscope.scheduler.driver.PigDriver"
+	    future-driver-dispatcher {
+	      type = Dispatcher
+	      executor = "thread-pool-executor"
 
-          #
-          # Location where to put Pig library jar in HDFS
-          #
+	      thread-pool-executor {
+		core-pool-size-min = 16
+		core-pool-size-factor = 4.0
+		core-pool-size-max = 16
+		task-queue-size = -1
+	      }
 
-          location = "/tmp/schedoscope/pig/"
+	      throughput = 5
+	    }
 
-          #
-          # Ignored
-          #
+	    #
+	    # The Supervising strategy for view scheduling Listener Actors
+	    # maxRetries - maximum number of restart attempts for OneForOneStrategy
+	    #
+	    view-scheduling-listener-actor {
+	      maxRetries = -1
+	    }
 
-          libDirectory = ""
+	  }
+	}
 
-          #
-          # Ignored.
-          #
+	#
+	# The following are a list of "suggestions" for spray settings to use for the 
+	# Schedoscope web service and client. They are not automatically pulled
+	# but have to be explicitly set in your application.conf / schedoscope.conf.
+	#
 
-          url = ""
+	spray.can {
+	  client {
+	    parsing {
+	      max-content-length = 100m
+	    }
 
-          #
-          # Do not change. Pig jars should not be unpacked in HDFS.
-          #
+	    # The time after which an idle connection will be automatically closed.
+	    # Set to `infinite` to completely disable idle timeouts.
+	    idle-timeout = 1200s
 
-          unpack = false
+	    #  The max time period that a client connection will be waiting for a response
+	    #  before triggering a request timeout. The timer for this logic is not started
+	    #  until the connection is actually in a state to receive the response, which
+	    #  may be quite some time after the request has been received from the
+	    #  application!
+	    #  There are two main reasons to delay the start of the request timeout timer:
+	    #    1. On the host-level API with pipelining disabled:
+	    #  If the request cannot be sent immediately because all connections are
+	    #  currently busy with earlier requests it has to be queued until a
+	    #  connection becomes available.
+	    #  2. With pipelining enabled:
+	    #    The request timeout timer starts only once the response for the
+	    #  preceding request on the connection has arrived.
+	    #  Set to `infinite` to completely disable request timeouts.
+	    request-timeout = 900s
 
-          #
-          # Number of parallel Driver actors to use for executing Pig
-          # transformations
-          #
+	    # The time period within which the TCP connecting process must be completed.
+	    # Set to `infinite` to disable.
+	    connecting-timeout = 10s
 
-          concurrency = 10
+	  }
+	  server {
+	    # If a request hasn't been responded to after the time period set here
+	    # a `spray.http.Timedout` message will be sent to the timeout handler.
+	    # Set to `infinite` to completely disable request timeouts.
+	    request-timeout = 900s
 
-          #
-          # Timeout for Pig transformations.
-          #
+	    # After a `Timedout` message has been sent to the timeout handler and the
+	    # request still hasn't been completed after the time period set here
+	    # the server will complete the request itself with an error response.
+	    # Set to `infinite` to disable timeout timeouts.
+	    timeout-timeout = 6s
 
-          timeout = 1 day
+	    # The time after which an idle connection will be automatically closed.
+	    # Set to `infinite` to completely disable idle connection timeouts.
+	    idle-timeout = 1200s
 
-          #
-          # The handlers being notified after each driver run has
-          # finished (succeeded or failed). These must implement the
-          # trait org.schedoscope.scheduler.driver.DriverRunCompletionHandler
-          #
+	    # Enables/disables the returning of more detailed error messages to
+	    # the client in the error response.
+	    # Should be disabled for browser-facing APIs due to the risk of XSS attacks
+	    # and (probably) enabled for internal or non-browser APIs.
+	    # Note that spray will always produce log messages containing the full
+	    # error details.
+	    verbose-error-messages = off
 
-          driverRunCompletionHandlers = ["org.schedoscope.scheduler.driver.DoNothingCompletionHandler"]
-        }
-      }
-    }
+	    # Enables/disables the logging of the full (potentially multiple line)
+	    # error message to the server logs.
+	    # If disabled only a single line will be logged.
+	    verbose-error-logging = off
 
-## `reference.conf` (`schedoscope-transformation-shell`)
+	    # Enables/disables support for statistics collection and querying.
+	    # Even though stats keeping overhead is small,
+	    # for maximum performance switch off when not needed.
+	    stats-support = on
 
-If you use shell transformations, you will likely want to set up concurrency for this transformation type. Here is the `reference.conf` with the default configs for shell:
-
-    #
-    # Shell transformation settings
-    #
-
-    schedoscope {
-
-      transformations = {
-
-        shell: {
-
-          #
-          # Class implementing the Shell driver
-          #
-
-          driverClassName = "org.schedoscope.scheduler.driver.ShellDriver"
-
-          #
-          # Number of parallel Shell Driver actors to use
-          #
-
-          concurrency = 1
-
-          #
-          # Ignored
-          #
-
-          location = "/tmp/schedoscope/shell/"
-
-          #
-          # Ignored
-          #
-
-          libDirectory = ""
-
-          #
-          # Ignored
-          #
-
-          url = ""
-
-          #
-          # Ignored
-          #
-
-          unpack = false
-
-          #
-          # Timeout for Shell transformations
-          #
-
-          timeout = 1 day
-
-          #
-          # The handlers being notified after each driver run has
-          # finished (succeeded or failed). These must implement the
-          # trait org.schedoscope.scheduler.driver.DriverRunCompletionHandler
-          #
-
-          driverRunCompletionHandlers = ["org.schedoscope.scheduler.driver.DoNothingCompletionHandler"]
-        }
-      }
-    }
-
-## `reference.conf` (`schedoscope-transformation-spark`)
-
-If you use spark transformations, you will likely want to set up concurrency for this transformation type. Here is the `reference.conf` with the default configs for spark:
-
-
-   spark: {
-
-      #
-      # Class implementing the Oozie driver
-      #
-
-      driverClassName = "org.schedoscope.scheduler.driver.SparkDriver"
-
-      #
-      # Ignored
-      #
-
-      location = "/tmp/schedoscope/spark/"
-
-      #
-      # Paths to add to the spark.executor.extraClassPath and spark.driver.extraClassPath properties
-      #
-
-      libDirectory = "/etc/hive/conf:/etc/hadoop/conf"
-
-      #
-      # Ignored
-      #
-
-      url = ""
-
-      #
-      # Number of parallel Driver actors to use for executing Spark transformations
-      #
-
-      concurrency = 10
-
-      #
-      # Ignored
-      #
-
-      unpack = false
-
-      #
-      # Timeout for Spark transformations
-      #
-
-      timeout = 1 day
-
-      #
-      # The handlers being notified after each driver run has
-      # finished (succeeded or failed). These must implement the
-      # trait org.schedoscope.scheduler.driver.DriverRunCompletionHandler
-      #
-
-      driverRunCompletionHandlers = ["org.schedoscope.scheduler.driver.DoNothingCompletionHandler"]
-
-    }
+	    # Enables/disables automatic back-pressure handling by write buffering and
+	    # receive throttling
+	    automatic-back-pressure-handling = on
+	    back-pressure {
+	      # The reciprocal rate of requested Acks per NoAcks. E.g. the default value
+	      # '10' means that every 10th write request is acknowledged. This affects the
+	      # number of writes each connection has to buffer even in absence of back-pressure.
+	      noack-rate = 10
+	      # The lower limit the write queue size has to shrink to before reads are resumed.
+	      # Use 'infinite' to disable the low-watermark so that reading is resumed instantly
+	      # after the next successful write.
+	      reading-low-watermark = infinite
+	    }
+	  }
+	}
