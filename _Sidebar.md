@@ -18,7 +18,7 @@ Schedoscope
 * [Storage Formats](Storage-Formats)
 * [View Traits](View-Traits)
 * [Test Framework](Test-Framework)
-* [Dev Mode](Development-Mode)
+* [Development Mode](Development-Mode)
 
 ### View Transformations
 * [NoOp](NoOp-Transformations)
