@@ -48,6 +48,17 @@ Check out Metascope! It's an add-on to Schedoscope for collaborative metadata ma
 
 ## News
 
+###### 08/04/2017 - Release 0.8.9
+
+We have released Version 0.8.9 as a Maven artifact to our Bintray repository (see [Setting Up A Schedoscope Project](https://github.com/ottogroup/schedoscope/wiki/Setting-up-a-Schedoscope-Project) for an example pom).
+
+This release contains the following enhancements and changes:
+* Cloudera client libraries updated to CDH-5.12.0;
+* a [DistCp transformation](https://github.com/ottogroup/schedoscope/wiki/DistCp-Transformations) for view materialization by parallel, cross-cluser file copying;
+* a new [development mode](https://github.com/ottogroup/schedoscope/wiki/Development-Mode) setup that helps developers to easily copy data from a production environment to the direct dependencies of the view they are developing;
+* shell transformations had to be moved back into `schedoscope-core` to facilitate development mode;
+* a versioning issue with the Scala Maven compiler plugin with regard to Scala 2.10 was fixed so that finally Schedoscope compiles and runs under JDK8 as well.
+
 ###### 07/04/2017 - Release 0.8.7
 
 We have released Version 0.8.7 as a Maven artifact to our Bintray repository (see [Setting Up A Schedoscope Project](https://github.com/ottogroup/schedoscope/wiki/Setting-up-a-Schedoscope-Project) for an example pom).
