@@ -9,7 +9,7 @@ This release contains the following enhancements and changes:
 * a [DistCp transformation](https://github.com/ottogroup/schedoscope/wiki/DistCp-Transformations) for view materialization by parallel, cross-cluser file copying;
 * a new [development mode](https://github.com/ottogroup/schedoscope/wiki/Development-Mode) setup that helps developers to easily copy data from a production environment to the direct dependencies of the view they are developing;
 * shell transformations had to be moved back into `schedoscope-core` to facilitate development mode;
-* a versioning issue with the Scala Maven compiler plugin with regard to  was fixed so that finally Schedoscope compiles under JDK8 as well
+* a versioning issue with the Scala Maven compiler plugin with regard to Scala 2.10 was fixed so that finally Schedoscope compiles and runs under JDK8 as well.
 
 ###### 07/04/2017 - Release 0.8.7
 
