@@ -1,5 +1,3 @@
-**IN BETA not included in current release**
-
 # Summary
 
 Schedoscope includes a way to leverage DistCp for view materialization. The DistCp transformation starts a DistCp job that copies files from diverse sources into a view's `fullPath`. As such, they are particularily suitable in the staging areas of a data warehouse.
