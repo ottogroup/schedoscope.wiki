@@ -229,12 +229,11 @@ For an example of how to override these settings, you can also take a look at th
 	    sshTarget = ""
 
 	    #
-	    # View under development i.e. the view which dependencies will be stubbed
+	    # Views under development i.e. the views for which dependencies will be stubbed
 	    # by loading data from the prod environment.
-	    # e.g.: schedoscope.example.osm.datamart/ShopProfiles
+	    # e.g.: ["schedoscope.example.osm.datamart/ShopProfiles"]
 	    #
-	    viewUrl = ""
-
+	    viewUrls = [""]
 	  }
 
 	  #
