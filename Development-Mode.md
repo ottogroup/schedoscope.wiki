@@ -1,6 +1,6 @@
-Schedoscope has a development mode, which assists you in testing views in a dev environment. The feature allows you mark a view for in-development. If a materialize command addresses this particular view it will load its dependencies from a different Schedoscope environment or even cluster. In particular, it will transform its dependencies using a [distcp transformation](https://github.com/ottogroup/schedoscope/wiki/DistCp-Transformation) copying data from a configured environment/ hadoop cluster.
+Schedoscope has a development mode, which assists you in testing views in a dev environment. The feature allows you mark a view for in-development. If a materialize command addresses this particular view, it will load its dependencies from a different Schedoscope environment or Hadoop cluster. In particular, it will transform its dependencies using a [distcp transformation](https://github.com/ottogroup/schedoscope/wiki/DistCp-Transformation) that copyies data from a configured environment / hadoop cluster.
 
-This way, developers can get realistic data into a test environment easily. It relieves them from the problem of tracing down all required stage data for their test setup only to get Schedoscope to materialize the direct depdencies of the views they are really interested in.
+In this manner, developers can get realistic test data into a dev environment easily. It relieves them from the problem of tracing down all required stage data for their test setup only to bring Schedoscope to materialize the direct dependencies of the views they are really interested in.
 
 ## Usage
 
@@ -22,10 +22,10 @@ schedoscope {
     enabled = true
 
     #
-    # View under development i.e. the view which dependencies will be stubbed
-    # by loading data from the prod environment. Default is "".
+    # Views under development i.e. the views for which the dependencies will be stubbed
+    # by loading data from the prod environment. Default is [].
     #
-    viewUrl = "schedoscope.example.osm.datamart/ShopProfiles"
+    viewUrls = ["schedoscope.example.osm.datamart/ShopProfiles"]
 
     #
     # Adress of the production namenode. Default is "localhost:8020".
@@ -45,7 +45,7 @@ schedoscope {
 
 }
 ``` 
-The `viewUrl` marks the view under development. The remaining settings help schedoscope to determine the location of views in the remote schedoscope instance you want to copy from. In principle you can copy these values from the  schedoscop.conf of the instance you want to get data from.
+`viewUrls` marks the view under development. The remaining settings help Schedoscope to determine the location of views in the remote Schedoscope instance you want to copy data from. In principle, you can copy these values from the `schedoscop.conf` config file of the instance you want to get data from.
 
 ## Trigger distcp via ssh
 
