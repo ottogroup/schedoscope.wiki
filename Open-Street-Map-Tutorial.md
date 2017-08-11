@@ -56,7 +56,7 @@ For the tutorial, we translated this plan into a hierarchy of interdependent Sch
 ## Installing
 Let's get started:
 
-1. Download [Cloudera Quickstart VM 5.8](http://www.cloudera.com/content/www/en-us/downloads/quickstart_vms/5-8.html). The tutorial has been tested with the VirtualBox variant of it.
+1. Download [Cloudera Quickstart VM 5.8](http://www.cloudera.com/content/www/en-us/downloads/quickstart_vms/5-10.html). The tutorial has been tested with the VirtualBox variant of it.
 
 2. Start Cloudera VM.
 
@@ -75,7 +75,7 @@ Let's get started:
 5. Go into directory `schedoscope` and build the project:
 
          [cloudera@quickstart ~]$ cd ~/schedoscope
-         [cloudera@quickstart schedoscope]$ MAVEN_OPTS="-XX:MaxPermSize=512m -Xmx1G" mvn install -DskipTests
+         [cloudera@quickstart schedoscope]$ SPARK_HOME="/opt/cloudera/parcels/SPARK2/lib/spark2" MAVEN_OPTS="-Xmx1G" mvn install -DskipTests
 
 
 ## Watching Schedoscope work
