@@ -23,7 +23,7 @@ schedoscope {
 
     #
     # Views under development i.e. the views for which the dependencies will be stubbed
-    # by loading data from the prod environment. Default is [].
+    # by loading data from the prod environment. Default is [""].
     #
     viewUrls = ["schedoscope.example.osm.datamart/ShopProfiles"]
 
