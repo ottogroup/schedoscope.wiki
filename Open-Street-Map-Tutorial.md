@@ -83,7 +83,7 @@ Let's get started:
 1. Launch Schedoscope:
 
         [cloudera@quickstart schedoscope]$ cd ~/schedoscope/schedoscope-tutorial
-        [cloudera@quickstart schedoscope-tutorial]$ SPARK_HOME="/usr/lib/spark" MAVEN_OPTS="-XX:MaxPermSize=512m" mvn exec:java
+        [cloudera@quickstart schedoscope-tutorial]$ SPARK_HOME="/opt/cloudera/parcels/SPARK2/lib/spark2" MAVEN_OPTS="-Xmx1G" mvn exec:java
 
 2. The Schedoscope Shell opens in the terminal. You can find the full [[command reference|Scheduling Command Reference]] in the Schedoscope wiki.
 
@@ -202,7 +202,7 @@ Let's start Metascope:
 2. Change the directory and start Metascope:
 
         [cloudera@quickstart ~]$ cd schedoscope/schedoscope-metascope
-        [cloudera@quickstart ~]$ MAVEN_OPTS='-Xmx1024m -XX:MaxPermSize=512M' mvn exec:java -Dconfig.file=../schedoscope-tutorial/src/main/resources/schedoscope.conf
+        [cloudera@quickstart ~]$ SPARK_HOME="/opt/cloudera/parcels/SPARK2/lib/spark2" MAVEN_OPTS="-Xmx1G" mvn exec:java -Dconfig.file=../schedoscope-tutorial/src/main/resources/schedoscope.conf
 
    Metascope will start an embedded web server, connect to Schedoscope, the Hive Metastore and the HDFS, retrieve all necessary metadata and write it to the repository. Depending on the amount of your views and your data, this may take a while. In this tutorial, it shouldn't take more than a minute.
 
