@@ -40,7 +40,10 @@ external-dependencies {
 
 You have to include all internal packages in the list of the second option. Views which are declared outside of  these packages can only be used as external. In return Views inside these package can not be used as external. As long as you have the checks enabled schedoscope will notify you if you violate these rules.
 
-## 3. Use an external dependency:
+
+## Usage
+
+### Include an internal dependency
 ```scala
 case class Products(shopCode: Parameter[String],
                                 year: Parameter[String],
@@ -62,6 +65,7 @@ case class Products(shopCode: Parameter[String],
 }
 ```
 
-## Usage
+### Materialize a View with external dependencies.
+
 
 ## Under the hood
