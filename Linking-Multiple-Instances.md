@@ -9,28 +9,28 @@ The two schedoscope instances don't have to able to communicate with each other.
 
 2. Enable the feature in the schedoscope.conf
 ```
- external-dependencies {
+external-dependencies {
 
-      #
-      # This setting allows you to use external dependencies and operate several schedoscope instances in conjunction.
-      #
+  #
+  # This setting allows you to use external dependencies and operate several schedoscope instances in conjunction.
+  #
 
-      enabled = true
+  enabled = true
 
-      #
-      # A list of prefixes of packages with internal views. Every package not starting with a string in this list
-      # will be treated as external and can not be referenced from the client or used as dependency if not flagged as
-      # exernal
-      #
+  #
+  # A list of prefixes of packages with internal views. Every package not starting with a string in this list
+  # will be treated as external and can not be referenced from the client or used as dependency if not flagged as
+  # exernal
+  #
 
-      home = ["${env}.test.datahub"]
+  home = ["${env}.test.datahub"]
 
-      #
-      # Toggles checks whether internal views are used as external views and vice versa
-      #
+  #
+  # Toggles checks whether internal views are used as external views and vice versa
+  #
 
-      checks = true
-    }
+  checks = true
+}
 ```
 
 3. You can now refer to the external View in schedoscope:
