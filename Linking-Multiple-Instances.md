@@ -6,10 +6,13 @@ The two schedoscope instances don't have to able to communicate with each other.
 
 ## Setup
 
+> Note: There is no setup or configuration necessary on the foreign schedoscope instance. You only have edit your own instance.
+
 ### 1. Include the foreign Schedoscope library.
 To build on top of views of another schedoscope you first have to include the foreign schedoscope instance in your classpath/dependencies. This can be done by simply using maven or the built tool of your liking.
 
-2. Enable the feature in the schedoscope.conf. For more information regarding.
+### 2. Enable the feature in the schedoscope.conf. 
+This section has be included in your schedoscope.conf. There are no 
 ```
 external-dependencies {
 
