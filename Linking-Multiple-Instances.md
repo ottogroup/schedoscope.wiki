@@ -7,7 +7,7 @@ The two schedoscope instances don't have to able to communicate with each other.
 ## Setup
 1. To build on top of views of another schedoscope you first have to include the foreign schedoscope instance in your classpath/dependencies. This can be done by simply using maven or the built tool of your liking.
 
-2. Enable the feature in the schedoscope.conf
+2. Enable the feature in the schedoscope.conf. For more information regarding.
 ```
 external-dependencies {
 
@@ -32,6 +32,9 @@ external-dependencies {
   checks = true
 }
 ```
+
+The second
+
 
 3. You can now refer to the external View in schedoscope:
 ```scala
