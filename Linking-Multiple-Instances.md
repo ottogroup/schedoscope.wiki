@@ -5,7 +5,9 @@ We call these external dependencies.
 The two schedoscope instances don't have to able to communicate with each other. They don't have to run at the same time. In effect they are almost independent from each other. They only synchronize via the hive metastore. So they only have to use the same metastore.
 
 ## Setup
-1. To build on top of views of another schedoscope you first have to include the foreign schedoscope instance in your classpath/dependencies. This can be done by simply using maven or the built tool of your liking.
+
+### 1. Include the foreign Schedoscope library.
+To build on top of views of another schedoscope you first have to include the foreign schedoscope instance in your classpath/dependencies. This can be done by simply using maven or the built tool of your liking.
 
 2. Enable the feature in the schedoscope.conf. For more information regarding.
 ```
