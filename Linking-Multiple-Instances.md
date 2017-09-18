@@ -28,7 +28,7 @@ external-dependencies {
   # external
   #
 
-  home = ["${env}.datahub"]
+  home = ["${env}.datahub", "${env}.datamart"]
 
   #
   # Toggles checks whether internal views are used as external views and vice versa
@@ -38,10 +38,9 @@ external-dependencies {
 }
 ```
 
-The second
+You have to include all internal packages in the list of the second option. Views which are declared outside of  these packages can only be used as external. In return Views inside these package can not be used as external. As long as you have the checks enabled schedoscope will notify you if you violate these rules.
 
-
-3. You can now refer to the external View in schedoscope:
+## 3. Use an external dependency:
 ```scala
 case class Products(shopCode: Parameter[String],
                                 year: Parameter[String],
