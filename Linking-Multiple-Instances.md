@@ -1,5 +1,5 @@
 Schedoscope provides functionality to use views mantained by a different Schedoscope instance. This enables you run two (or more) instances independently where one Schedoscope relies on a view defined in a different instance.
-We call these external dependencies.
+We named these external dependencies.
 
 ## Prerequisites
 The two schedoscope instances don't have to able to communicate with each other. They don't have to run at the same time. In effect they are almost independent from each other. They only synchronize via the hive metastore. So they only have to use the same metastore.
@@ -8,10 +8,10 @@ The two schedoscope instances don't have to able to communicate with each other.
 
 There is no setup or configuration necessary on the foreign schedoscope instance. You only have to adapt the instance, which want'.
 
-### 1. Include the foreign Schedoscope library.
+### 1. Include the foreign Schedoscope Library
 To build on top of views of another schedoscope you first have to include the foreign schedoscope instance in your classpath/dependencies. This can be done by simply using maven or the built tool of your liking.
 
-### 2. Enable the feature in the schedoscope.conf. 
+### 2. Enable the Feature in the schedoscope.conf. 
 This section has be included in your schedoscope.conf.
 ```
 external-dependencies {
@@ -43,7 +43,7 @@ You have to include all internal packages in the list of the second option. View
 
 ## Usage
 
-### Include an internal dependency
+### Include an internal Dependency
 ```scala
 case class Products(shopCode: Parameter[String],
                                 year: Parameter[String],
@@ -65,7 +65,9 @@ case class Products(shopCode: Parameter[String],
 }
 ```
 
-### Materialize a View with external dependencies.
+### Materialize a View with external Dependencies
+
+
 
 
 ## Under the hood
