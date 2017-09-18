@@ -7,7 +7,33 @@ The two schedoscope instances don't have to able to communicate with each other.
 ## Setup
 1. To build on top of views of another schedoscope you first have to include the foreign schedoscope instance in your classpath/dependencies. This can be done by simply using maven or the built tool of your liking.
 
-2. You can now refer to the external View in schedoscope:
+2. Enable the feature in the schedoscope.conf
+```
+ external-dependencies {
+
+      #
+      # This setting allows you to use external dependencies and operate several schedoscope instances in conjunction.
+      #
+
+      enabled = true
+
+      #
+      # A list of prefixes of packages with internal views. Every package not starting with a string in this list
+      # will be treated as external and can not be referenced from the client or used as dependency if not flagged as
+      # exernal
+      #
+
+      home = ["${env}.test.datahub"]
+
+      #
+      # Toggles checks whether internal views are used as external views and vice versa
+      #
+
+      checks = true
+    }
+```
+
+3. You can now refer to the external View in schedoscope:
 ```scala
 case class Products(shopCode: Parameter[String],
                                 year: Parameter[String],
