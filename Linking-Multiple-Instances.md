@@ -20,10 +20,10 @@ external-dependencies {
   #
   # A list of prefixes of packages with internal views. Every package not starting with a string in this list
   # will be treated as external and can not be referenced from the client or used as dependency if not flagged as
-  # exernal
+  # external
   #
 
-  home = ["${env}.test.datahub"]
+  home = ["${env}.datahub"]
 
   #
   # Toggles checks whether internal views are used as external views and vice versa
