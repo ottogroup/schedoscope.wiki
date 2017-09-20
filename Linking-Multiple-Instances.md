@@ -1,4 +1,4 @@
-Schedoscope provides functionality to use views mantained by a different Schedoscope instance. This enables you run two (or more) instances independently where one Schedoscope relies on a view defined in a different instance.
+Schedoscope provides functionality to use views mantained by a different Schedoscope instance. This enables you run two (or more) instances independently where one Schedoscope relies on a view defined and transformed by a different instance.
 We named these external dependencies.
 
 ## Prerequisites
@@ -66,7 +66,7 @@ case class Products(shopCode: Parameter[String],
 ```
 
 ### Materialize a View with external Dependencies
-
+The Process of Materializing
 
 
 
