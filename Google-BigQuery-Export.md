@@ -42,7 +42,7 @@ The export tries to do its best when it comes to mapping partition columns of vi
 
 As for other non-temporal partition columns, their values are mapped to table suffixes (ordered alphabetically according to column name, separated by underscores) so that you can at least make use of table wildcards in your BigTable queries for logical partition selection.
 
-Should a view be exported more than once, the rows of previous exports are overwritten in the target table to avoid duplicates. Each target table gets an additional column `_USED_HCAT_FILTERS` which contains the parameter values of the exported view.
+Should a view be exported more than once, the rows of previous exports are overwritten in the target table to avoid duplicates. Each target table gets an additional column `_USED_HCAT_FILTER` which contains the parameter values of the exported view.
 
 Here is a description the parameters you must or can pass to `Jdbc` exports:
 
@@ -66,7 +66,7 @@ Here is a description the parameters you must or can pass to `Jdbc` exports:
     
     package test.export
 
-    case class ClickWithJdbcExport(
+    case class ClickWithBigQueryExport(
       year: Parameter[String],
       month: Parameter[String],
       day: Parameter[String]) extends View
@@ -81,10 +81,13 @@ Here is a description the parameters you must or can pass to `Jdbc` exports:
         () => HiveTransformation(
           insertInto(this, s"""SELECT id, url FROM ${stage().tableName} WHERE date_id='${dateId}'""")))
 
-       // This will create a table named dev_test_export_click_with_jdbc_export in the MySQL database test_db
-       // (assuming an environment named dev).
-       // The columns of this table would be:
-       // id text, url text, year text, month text, day text, date_id text, used_filter text
-       exportTo(() => Jdbc(this, "jdbc:mysql://localhost:3306/test_db", "root", "root"))
+       // This would create a daily partitioned BigQuery table click_with_big_query_export in the dataset
+       // ${env}_test_export. It would have the columns id, url, year, month, day, date_id plus the column
+       // _USED_HCAT_FILTER.
+       //
+       // To perform the export, temporary blobs will be created in the default bucket 
+       // schedoscope_bigquery_export, creating that bucket if it does not exist.
+
+       exportTo(() => Jdbc(this))
 
     }
