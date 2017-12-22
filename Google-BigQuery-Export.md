@@ -4,7 +4,7 @@ You can configure a parallel export of view data to a Google BigQuery dataset by
 
 # Syntax
 
-    def Jdbc(
+    def BigQuery(
         v: View,
         projectId: String = Schedoscope.settings.bigQueryExportProjectId,
         gcpKey: String = Schedoscope.settings.bigQueryExportGcpKey,
@@ -23,19 +23,26 @@ You can configure a parallel export of view data to a Google BigQuery dataset by
 
 # Description
 
-For the `Jdbc` export to work you need a target database and a database user who has create / drop table privileges on that database. This is required because during export each reducer initially writes into its own temporary table to avoid lock congestion before the data from these tables is merged into the target table with a single `UNION ALL` statement at the end.
+For the `BigQuery` export to work you need a GCP user with at least
+* write access to a GCP Cloud Storage bucket of your choice for storing temporary data blobs;
+* permissions to create BigQuery datasets in a GCP project;
+* permissions to create and drop tables within these datasets.
 
-The target table for a view is created automatically if it does not exist already. The name of the target table is the name of the Hive database and the Hive table name of the view, concatenated by "_". The target table has a column for each view field and partition parameter. Primitive Hive types are mapped to the corresponding data types of the target database. For strings, the used data type varies with the target database system:
+The BigQuery target dataset and table with carry the same name as the Hive database and table you are exporting,
+respectively. The export will try to create a BigQuery table schema that closely matches the schema of the original Hive table. 
 
-* MySQL, PostgreSQL: `text`
-* Derby: `varchar(32000)`
-* ExaSolutions: `varchar(100000)`
+There are, however, limitations in BigQuery schema expressiveness:
+* BigQuery cannot represent generic maps. Field of such type are mapped to string fields formatted like JSON maps;
+* BigQuery cannot represent lists of lists. Field of such type are mapped to string fields formatted like JSON lists;
+* BigQuery cannot represent lists of maps. Field of such type are mapped to string fields formatted like JSON lists with embedded map structures.
 
-Values of complex types (maps, structures, lists) are serialized to corresponding JSON structures, maps, or lists and stored as strings in the target table.
+All other constructs should map naturally to BigQuery counterparts.
 
-The JDBC export hashes view fields and parameters marked with `isPrivacySensitive` with MD5.
+The export tries to do its best when it comes to mapping partition columns of views. BigQuery only supports temporal partitions by day. Hence, monthly and daily partitioned views are mapped to BigQuery daily partitions, choosing the first of a given month for monthly partitioned views.
 
-Should a view be exported more than once, the rows of previous exports are deleted in the target table to avoid duplicates. In order to achieve this, each table gets an additional column `used_filter` which contains the parameter values of the exported view.
+As for other non-temporal partition columns, their values are mapped to table suffixes (ordered alphabetically according to column name, separated by underscores) so that you can at least make use of table wildcards in your BigTable queries for logical partition selection.
+
+Should a view be exported more than once, the rows of previous exports are overwritten in the target table to avoid duplicates. Each target table gets an additional column `_USED_HCAT_FILTERS` which contains the parameter values of the exported view.
 
 Here is a description the parameters you must or can pass to `Jdbc` exports:
 
