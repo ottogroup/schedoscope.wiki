@@ -1,7 +1,7 @@
 # Summary
 
 You can configure a parallel export of view data to a Google BigQuery dataset by specifying an `exportTo()` clause with `BigQuery` in a view. Whenever the view performs its transformation successfully and materializes, Schedoscope triggers a mapreduce job that writes the view's data (i.e., the data of the Hive partition the view represents) to a table within the specified dataset. 
-* [JDBC](JDBC-Export)
+
 # Syntax
 
     def Jdbc(
