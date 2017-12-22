@@ -1,24 +1,25 @@
 # Summary
 
-You can configure a parallel export of view data to a relational database system via JDBC by specifying an `exportTo()` clause with `Jdbc` in a view. Whenever the view performs its transformation successfully and materializes, Schedoscope triggers a mapreduce job that writes the view's data (i.e., the data of the Hive partition the view represents) to a table within the specified database. 
-
-Currently, the database systems Derby, MySQL, PostgreSQL, and ExaSolutions are supported.
-
+You can configure a parallel export of view data to a Google BigQuery dataset by specifying an `exportTo()` clause with `BigQuery` in a view. Whenever the view performs its transformation successfully and materializes, Schedoscope triggers a mapreduce job that writes the view's data (i.e., the data of the Hive partition the view represents) to a table within the specified dataset. 
+* [JDBC](JDBC-Export)
 # Syntax
 
     def Jdbc(
         v: View,
-        jdbcConnection: String,
-        dbUser: String = null,
-        dbPass: String = null,
-        distributionKey: Field[_] = null,
-        exportSalt: String = Schedoscope.settings.exportSalt,
-        storageEngine: String = Schedoscope.settings.jdbcStorageEngine,
+        projectId: String = Schedoscope.settings.bigQueryExportProjectId,
+        gcpKey: String = Schedoscope.settings.bigQueryExportGcpKey,
+        gcpKeyFile: String = null,
+        storageBucket: String = Schedoscope.settings.bigQueryExportStorageBucket,
+        storageBucketFolderPrefix: String = Schedoscope.settings.storageBucketFolderPrefix,
+        storageBucketRegion: String = Schedoscope.settings.bigQueryExportStorageBucketRegion,
+        dataLocation: String = Schedoscope.settings.bigQueryExportDataLocation,
         numReducers: Int = Schedoscope.settings.jdbcExportNumReducers,
-        commitSize: Int = Schedoscope.settings.jdbcExportBatchSize,
+        proxyHost: String = Schedoscope.settings.bigQueryExportProxyHost,
+        proxyPort: String = Schedoscope.settings.bigQueryExportProxyPort,
         isKerberized: Boolean = !Schedoscope.settings.kerberosPrincipal.isEmpty(),
         kerberosPrincipal: String = Schedoscope.settings.kerberosPrincipal,
-        metastoreUri: String = Schedoscope.settings.metastoreUri)
+        metastoreUri: String = Schedoscope.settings.metastoreUri,
+        exportSalt: String = Schedoscope.settings.exportSalt)
 
 # Description
 
