@@ -33,6 +33,7 @@ Schedoscope
 
 ### View Export
 * [JDBC](JDBC-Export)
+* [Google BigQuery](Google-BigQuery-Export)
 * [Kafka](Kafka-Export)
 * [Redis](Redis-Export)
 * [(S)FTP]((S)FTP-Export)
