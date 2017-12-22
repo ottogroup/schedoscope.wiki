@@ -46,20 +46,22 @@ Should a view be exported more than once, the rows of previous exports are overw
 
 Here is a description the parameters you must or can pass to `Jdbc` exports:
 
-- `v`: a reference to the view being exported, usually `this` (mandatory)
-- `jdbcConnection`: the JDBC connection string to the target (mandatory). Please note that you have to add the JDBC driver's jar file tp the Schedoscope classpath. Schedoscope will automatically identify the jar file based on `jdbcConnection` and upload it into the cache of the export mapreduce job
-- `dbUser`: the database user for accessing the target database. No authentication by default.
-- `dbPass`: the database user's password. No authentication by default
-- `distributionKey`: if the target database system supports the notion of distribution keys for table partitioning suchas ExaSolutions, you can pass the view field that provides the values for the distribution key here. By default, no distribution key is enabled.
-- `exportSalt`: the salt to use for MD5-hashing of view fields and parameters marked with `isPrivacySensitive`. Defaults to the config setting `schedoscope.export.salt`.
-- `storageEngine`: if your target database system supports different storage engines (e.g., MySQL) you can set the one to use here. By default, the standard storage engine of the target system is used
-- `numReducers`: the number of reducers to use during the exports. This defines the parallelism of the export. Defaults to the config setting `schedoscope.export.jdbc.numberOfReducers` (i.e., 10)
-- `commitSize`: The batch size to use by each reducer for inserting into its temp table. Defaults to the config setting `schedoscope.export.jdbc.insertBatchSize` (i.e., false)
-- `isKerberized`: is this a kerberized cluster environment? Defaults to true, if `schedoscope.kerberos.principal` is set in the configuration
-- `kerberosPrincipal`: the Kerberos principal to use in a Kerberos cluster enviroment. Defaults to `schedoscope.kerberos.principal` as set in the configuration
-- `metastoreUri`: the connection URI to use for the Hive metastore. Defaults to `schedoscope.metastore.metastoreUri` as set in the configuration
+- `v`: the view to export.
+- `projectId`: GCP project ID under which exported BigQuery dataset will be created. If not set, this is the default GCP project of the current user. Can be globally configured by setting `schedoscope.export.bigQuery.projectId`.
+- `gcpKey`: GCP key in JSON format to use for authentication when exporting to BigQuery. If not set, the local gcloud key of the user running Schedoscope is used. Can be globally configured by setting `schedoscope.export.bigQuery.gcpKey`.
+- `gcpKeyFile`: An absolute path pointing to the GCP key in JSON format to use for authentication when exporting to BigQuery. If not set, the local gcloud key of the user running Schedoscope is used (or gcpKey).
+- `storageBucket`: GCP Cloud Storage bucket to use for temporary storage while exporting to BigQuery. Defaults to `schedoscope_bigquery_export`. Can be globally configured by setting `schedoscope.export.bigQuery.storageBucket`.
+- `storageBucketFolderPrefix`: Folder prefix to apply to blobs in the GCP Cloud Storage bucket while exporting to BigQuery. Defaults to `""`. Can be globally configured by setting `schedoscope.export.bigQuery.storageBucketFolderPrefix`.
+- `storageBucketRegion`: GCP Cloud Storage bucket region to use for exporting to BigQuery. Defaults to `europe-west3`. Can be globally configured by setting `schedoscope.export.bigQuery.storageBucketRegion`.
+- `dataLocation`: GCP data storage location of exported data within BigQuery. Defaults to `EU`. Can be globally configured by setting `schedoscope.export.bigQuery.dataLocation`.
+- `numReducers`: Number of reducers to use for BigQuery export. Defines the parallelism. Defaults to `10`. Can be globally configured by setting `schedoscope.export.bigQuery.numReducers`.
+- `proxyHost`: Host of proxy to use for GCP API access. Set to empty, i.e., no proxy to use. Can be globally configured by setting `schedoscope.export.bigQuery.proxyHost`.
+- `proxyPort`: Port of proxy to use for GCP API access. Set to empty, i.e., no proxy to use. Can be globally configured by setting `schedoscope.export.bigQuery.proxyPort`.
+- `isKerberized`: Is the cluster kerberized?
+- `kerberosPrincipal`: Kerberos principal to use. Can be globally configured by setting `schedoscope.kerberos.principal`.
+- `metastoreUri`: URI of the metastore. Can be globally configured by setting `schedoscope.metastore.metastoreUri`.
+- `exportSalt`: Salt to use for anonymization. Can be globally configured by setting `schedoscope.export.salt`.
 
- 
 # Example
     
     package test.export
