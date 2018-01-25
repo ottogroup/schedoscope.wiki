@@ -48,9 +48,9 @@ Check out Metascope! It's an add-on to Schedoscope for collaborative metadata ma
 
 ## News
 
-###### 01/25/2018 - Release 0.9.8
+###### 01/25/2018 - Release 0.9.9
 
-We have released Version 0.9.8 as a Maven artifact to our Bintray repository (see [Setting Up A Schedoscope Project](https://github.com/ottogroup/schedoscope/wiki/Setting-up-a-Schedoscope-Project) for an example pom).
+We have released Version 0.9.9 as a Maven artifact to our Bintray repository (see [Setting Up A Schedoscope Project](https://github.com/ottogroup/schedoscope/wiki/Setting-up-a-Schedoscope-Project) for an example pom).
 
 Export your views to Google Cloud Platform's BigQuery via a simple [`exportAs()`](https://github.com/ottogroup/schedoscope/wiki/Google-BigQuery-Export) statement.
 
