@@ -14,6 +14,7 @@ You can configure a parallel export of view data to a Google BigQuery dataset by
         storageBucketRegion: String = Schedoscope.settings.bigQueryExportStorageBucketRegion,
         dataLocation: String = Schedoscope.settings.bigQueryExportDataLocation,
         numReducers: Int = Schedoscope.settings.jdbcExportNumReducers,
+	
         proxyHost: String = Schedoscope.settings.bigQueryExportProxyHost,
         proxyPort: String = Schedoscope.settings.bigQueryExportProxyPort,
         isKerberized: Boolean = !Schedoscope.settings.kerberosPrincipal.isEmpty(),
@@ -55,6 +56,7 @@ Here is a description the parameters you must or can pass to `Jdbc` exports:
 - `storageBucketRegion`: GCP Cloud Storage bucket region to use for exporting to BigQuery. Defaults to `europe-west3`. Can be globally configured by setting `schedoscope.export.bigQuery.storageBucketRegion`.
 - `dataLocation`: GCP data storage location of exported data within BigQuery. Defaults to `EU`. Can be globally configured by setting `schedoscope.export.bigQuery.dataLocation`.
 - `numReducers`: Number of reducers to use for BigQuery export. Defines the parallelism. Defaults to `10`. Can be globally configured by setting `schedoscope.export.bigQuery.numReducers`.
+- `flushInterval`: Number of records to batch before flushing data to GCP Cloud Storage. Defaults to `10000`. Can be globally configured by setting `schedoscope.export.bigQuery.flushInterval`.
 - `proxyHost`: Host of proxy to use for GCP API access. Set to empty, i.e., no proxy to use. Can be globally configured by setting `schedoscope.export.bigQuery.proxyHost`.
 - `proxyPort`: Port of proxy to use for GCP API access. Set to empty, i.e., no proxy to use. Can be globally configured by setting `schedoscope.export.bigQuery.proxyPort`.
 - `isKerberized`: Is the cluster kerberized?
@@ -88,6 +90,6 @@ Here is a description the parameters you must or can pass to `Jdbc` exports:
        // To perform the export, temporary blobs will be created in the default bucket 
        // schedoscope_bigquery_export, creating that bucket if it does not exist.
 
-       exportTo(() => Jdbc(this))
+       exportTo(() => BigQuery(this))
 
     }
