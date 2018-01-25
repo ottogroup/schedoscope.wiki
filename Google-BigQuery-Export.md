@@ -14,7 +14,7 @@ You can configure a parallel export of view data to a Google BigQuery dataset by
         storageBucketRegion: String = Schedoscope.settings.bigQueryExportStorageBucketRegion,
         dataLocation: String = Schedoscope.settings.bigQueryExportDataLocation,
         numReducers: Int = Schedoscope.settings.jdbcExportNumReducers,
-	
+	flushInterval: Long = Schedoscope.settings.bigQueryExportFlushInterval,	
         proxyHost: String = Schedoscope.settings.bigQueryExportProxyHost,
         proxyPort: String = Schedoscope.settings.bigQueryExportProxyPort,
         isKerberized: Boolean = !Schedoscope.settings.kerberosPrincipal.isEmpty(),
