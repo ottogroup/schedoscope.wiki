@@ -23,7 +23,6 @@ At the very minimum, you should check and set if necessary:
 For an example of how to override these settings, you can also take a look at the [tutorial](Open Street Map Tutorial).
 
 ## `reference.conf` (`schedoscope-conf`)
-
 	  #
 	  # Schedoscope configuration properties and default values
 	  #
@@ -350,6 +349,12 @@ For an example of how to override these settings, you can also take a look at th
 	    export {
 
 	      #
+	      # Globally disable exports
+	      #
+
+	      disableAll = false
+
+	      #
 	      # Export settings for all export types
 	      #
 
@@ -379,6 +384,13 @@ For an example of how to override these settings, you can also take a look at th
 
 		numberOfReducers = 10
 
+
+		#
+		# Number of records to batch before flushing data to GCP Cloud Storage.
+		#
+
+		flushInterval = 10000
+
 		#
 		# GCP data storage location of exported data within BigQuery.
 		#
@@ -389,7 +401,7 @@ For an example of how to override these settings, you can also take a look at th
 		# GCP Cloud Storage bucket for temporary storage to use for exporting to BigQuery.
 		#
 
-		exportStorageBucket = "schedoscope_bigquery_export"
+		exportStorageBucket = "schedoscope-bigquery-export"
 
 		#
 		# GCP Cloud Storage bucket folder prefix to apply to blobs when exporting to BigQuery
