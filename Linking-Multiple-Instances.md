@@ -71,4 +71,4 @@ The process of materializing a view with external dependencies is still the same
 If you wan't to trigger a linked schedoscope as soon as the last view in your schedoscope is materialized, you do this be introducing a _toplevel _view. The toplevel view has dependencies to all views at the end your data pipeline. At the toplevel view you can register 
 
 ## Things to Consider
-The operation of linked schedoscope instances is not maintance free. If you're doing drastic changes in one of your schedoscope instances, all linked instances might be affected as well. 
+The operation of linked schedoscope instances is not maintance free. If you're doing drastic changes in one of your schedoscope instances, all linked instances might be affected as well. Resetting Checksums and Timestamps in a big fashion could require synchronization.
