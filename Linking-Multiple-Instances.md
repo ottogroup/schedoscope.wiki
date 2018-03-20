@@ -1,7 +1,7 @@
 Schedoscope provides functionality to use views mantained by a different Schedoscope instance. This enables you run two (or more) instances independently where one Schedoscope relies on a view managed by a different instance. These are called external dependencies.
 
 ## Prerequisites
-The two schedoscope instances don't have to be able to communicate with each other. They also don't have to run at the same time. In effect they are almost independent from each other. They only synchronize via a shared hive metastore.
+The two Schedoscope instances don't have to be able to talk with each other. They also don't have to run at the same time. In effect they are almost independent from each other. They only synchronize via a shared hive metastore.
 
 ## Setup
 
@@ -37,7 +37,7 @@ external-dependencies {
 }
 ```
 
-You have to include all internal packages in the list of the second option. Views which are declared outside of  these packages can only be used as external. In return Views inside these package can not be used as external. As long as you have checks enabled schedoscope will notify you if you violate these rules.
+You have to include all internal packages/views in the _home_ list. Views which are declared outside of these packages can only be used as external. In return Views inside these package can not be used as external. As long, as you have the checks enabled Schedoscope will notify you if you violate these rules.
 
 
 ## Usage
@@ -71,4 +71,4 @@ The process of materializing a view with external dependencies is still the same
 If you wan't to trigger a linked schedoscope as soon as the last view in your schedoscope is materialized, you do this be introducing a _toplevel _view. The toplevel view has dependencies to all views at the end your data pipeline. At the toplevel view you can register 
 
 ## Things to Consider
-The operation of linked schedoscope instances is not maintance free. If you're doing drastic changes in your schedoscope instance all other instances using your views will be   
+The operation of linked schedoscope instances is not maintance free. If you're doing drastic changes in one of your schedoscope instances, all linked instances might be affected as well. 
