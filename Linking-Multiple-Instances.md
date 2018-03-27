@@ -8,7 +8,7 @@ Multiple Schedoscope instances don't talk directly with each other via a network
 There is no setup or configuration necessary on the foreign schedoscope instance. You only have to adapt the instance that wants to access external views.
 
 ### 1. Include the foreign Schedoscope Library
-To build on top of views of another Schedoscope instance you first have to include the foreign schedoscope instance's view definitions in your classpath/dependencies. This can be done by simply using maven or the build tool of your liking. This is necessary in order to be able to reference external views.
+To build on top of views of another Schedoscope instance, you first have to include the foreign schedoscope instance's view definitions in your classpath/dependencies. This can be done by simply using maven or the build tool of your liking. This is necessary in order to be able to reference external views.
 
 ### 2. Enable the Feature in the schedoscope.conf. 
 This section has be included in your schedoscope.conf.
@@ -37,17 +37,17 @@ external-dependencies {
 }
 ```
 
-You have to include all internal packages/views in the _home_ list. Views which are declared outside of these packages can only be used as external. Vice versa, views inside these package cannot be used as external. As long, as you have the checks enabled Schedoscope will notify you if you violate these rules.
+You have to include all internal packages/views in the _home_ list. Views that are declared outside of these packages can only be used as external dependencies. Vice versa, views inside these package cannot be used as external dependencies. As long as you have the checks enabled Schedoscope will notify you if you violate these rules.
 
 
 ## Usage
 
-### Include an internal Dependency
+### Include an External Dependency
 ```scala
 case class Products(shopCode: Parameter[String],
-                                year: Parameter[String],
-                                month: Parameter[String],
-                                day: Parameter[String]) extends View
+                        year: Parameter[String],
+                       month: Parameter[String],
+                         day: Parameter[String]) extends View
   with PointOccurrence
   with JobMetadata
   with DailyParameterization {
@@ -65,10 +65,10 @@ case class Products(shopCode: Parameter[String],
 ```
 
 ## Materializing a View with external Dependencies
-The process of materializing a view with external dependencies is still the same. Upon receiving a materialize command the view will simple check the metastore if the external dependency has changed.
+The process of materializing a view with external dependencies does not change. Upon receiving a materialize command the view will simply check the Metastore if the external dependency has changed.
 
 ## Scheduling between Instances
-If you wan't to trigger a linked schedoscope as soon as the last view in your schedoscope is materialized, you do this be introducing a _toplevel _view. The toplevel view has dependencies to all views at the end your data pipeline. At the toplevel view you can register 
+If you want to trigger a linked Schedoscope instance as soon as the topmost views in your Schedoscope instance have been materialized, you can do this by introducing a _toplevel _view. The toplevel view has dependencies to all views at the end your data pipeline. At the toplevel view you can register a shell transformation which triggers the linked Schedoscope instance, e.g., via a curl command.
 
 ## Things to Consider
-The operation of linked schedoscope instances is not maintance free. If you're doing drastic changes in one of your schedoscope instances, all linked instances might be affected as well. For example, [resetting checksums and timestamps](https://github.com/ottogroup/schedoscope/wiki/Scheduling-Command-Reference#materialize) in a big fashion requires synchronization.
+The operation of linked Schedoscope instances is not maintenance free. If you're doing drastic changes in one of your Schedoscope instances, all linked instances might be affected as well. For example, [resetting checksums and timestamps](https://github.com/ottogroup/schedoscope/wiki/Scheduling-Command-Reference#materialize) in a big fashion requires synchronization.
