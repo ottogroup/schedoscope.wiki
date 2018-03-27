@@ -8,7 +8,7 @@ Multiple Schedoscope instances don't talk directly with each other via a network
 There is no setup or configuration necessary on the foreign schedoscope instance. You only have to adapt the instance that wants to access external views.
 
 ### 1. Include the foreign Schedoscope Library
-To build on top of views of another schedoscope you first have to include the foreign schedoscope instance in your classpath/dependencies. This can be done by simply using maven or the built tool of your liking. This is necessary to reference the external view.
+To build on top of views of another Schedoscope instance you first have to include the foreign schedoscope instance's view definitions in your classpath/dependencies. This can be done by simply using maven or the build tool of your liking. This is necessary in order to be able to reference external views.
 
 ### 2. Enable the Feature in the schedoscope.conf. 
 This section has be included in your schedoscope.conf.
