@@ -1,7 +1,7 @@
-Schedoscope provides functionality to use views mantained by a different Schedoscope instance. This enables you run two (or more) instances independently where the views of one Schedoscope instance depend on views managed by a different instance. Such dependencies are called external dependencies.
+Schedoscope provides functionality to use views mantained by a different Schedoscope instance. This enables you run two (or more) instances independently where the views of one Schedoscope instance depend on views managed by a different instance. Such dependencies are called *external dependencies*; a view at the end of an external dependency is called *external view*.
 
 ## Prerequisites
-Multiple Schedoscope instances don't talk directly with each other via a network protocol. They also don't have to be available at the same time such that there is need for buffering of communication. They only synchronize via the shared Hive metastore.
+Multiple Schedoscope instances don't talk directly with each other via a network protocol. They also don't have to be available at the same time; hence, there is need for buffering of communication. They only synchronize via the shared Hive metastore.
 
 ## Setup
 
