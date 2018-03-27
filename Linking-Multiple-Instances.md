@@ -37,7 +37,7 @@ external-dependencies {
 }
 ```
 
-You have to include all internal packages/views in the _home_ list. Views which are declared outside of these packages can only be used as external. In return Views inside these package can not be used as external. As long, as you have the checks enabled Schedoscope will notify you if you violate these rules.
+You have to include all internal packages/views in the _home_ list. Views which are declared outside of these packages can only be used as external. Vice versa, views inside these package cannot be used as external. As long, as you have the checks enabled Schedoscope will notify you if you violate these rules.
 
 
 ## Usage
