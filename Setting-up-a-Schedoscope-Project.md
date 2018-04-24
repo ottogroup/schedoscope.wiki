@@ -21,21 +21,21 @@ In real-world production deployment scenarios, you should probably follow a diff
             <dependency>
                 <groupId>schedoscope</groupId>
                 <artifactId>schedoscope-core</artifactId>
-                <version>0.9.13</version>
+                <version>0.10.1</version>
             </dependency>
 
             <!-- If you need Oozie transformations, add the following dependency -->
             <dependency>
                 <groupId>schedoscope</groupId>
                 <artifactId>schedoscope-transformation-oozie</artifactId>
-                <version>0.9.13</version>
+                <version>0.10.1</version>
             </dependency>
 
             <!-- If you need Pig transformations, add the following dependency -->
             <dependency>
                 <groupId>schedoscope</groupId>
                 <artifactId>schedoscope-transformation-pig</artifactId>
-                <version>0.9.13</version>
+                <version>0.10.1</version>
             </dependency>
 
             <!-- If you need Spark transformations, add the following dependency -->
