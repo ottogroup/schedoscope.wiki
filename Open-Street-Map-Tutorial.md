@@ -56,26 +56,54 @@ For the tutorial, we translated this plan into a hierarchy of interdependent Sch
 ## Installing
 Let's get started:
 
-1. Download [Cloudera Quickstart VM 5.10](http://www.cloudera.com/content/www/en-us/downloads/quickstart_vms/5-10.html). The tutorial has been tested with the VirtualBox variant of it.
+1. Pull the [docker image](https://hub.docker.com/r/ottogroupbi/cloudera-schedoscope-env/)
 
-2. Start Cloudera VM.
+        docker pull ottogroupbi/cloudera-schedoscope-env:latest
+ 
+2. Start a docker container from the image and make sure that the port 7180 is forwarded in order to access the Cloudera Manager web interface.
 
-3. Open a terminal, create the base directory and set the appropriate permissions in HDFS:
+        docker run --hostname=quickstart.cloudera --privileged=true -p 8080:8080 -p 8888:8888 -p 7180:7180 -p 80:80 -p 18089:18089 -p 8088:8088 -p 19888:19888 -p 21050:21050 -it ottogroupbi/cloudera-schedoscope-env:latest
+        
+    It may take a while until the container is ready and the terminal appears.
+     
+    More information about the available ports can be found in the [Cloudera documentation](https://www.cloudera.com/documentation/enterprise/5-5-x/topics/cdh_ig_ports_cdh5.html)
+
+3. Add the Spark 2 service to the cluster
+        
+    * Open the Cloudera Manager UI ([http://localhost:7180](http://localhost:7180)) on your browser. Please login yourself with 
+        *  username: **cloudera** 
+        *  password: **cloudera** 
+ 
+    * On the **Home** > **Status** tab, click ![dfdf](images/down-arrow.png)  to the right of the cluster name **Cloudera Quickstart** and select Add a Service. A list of service types will be displayed and select **Spark 2** as the service type. .
+    
+    * Afterwards select HDFS, Hive, Spark, YARN (MR2 Included) and Zookeeper as dependencies for Spark 2
+
+    * When customizing the role assignments, please choose the host **quickstart.cloudera** as history server and gateway.
+
+    * TLS/SSL for History Server does not need to be activated. 
+    
+    * Complete the steps to add Spark 2 service.
+    
+    More information about adding a new service can be found on the [Cloudera documentation](https://www.cloudera.com/documentation/enterprise/latest/topics/cm_mc_add_service.html)
+        
+4. Make sure the directory /hdp has been properly created in HDFS.
+
+        hdfs dfs -ls / 
+
+    In case you could not connect to the HDFS, you should restart the **Cloudera Management Service** and the **Cloudera Quickstart** cluster. Afterwards you have to create the folder /hdp in HDFS manually.
 
         [cloudera@quickstart ~]$ sudo su - hdfs
         -bash-4.1$ hdfs dfs -mkdir /hdp /user/cloudera
         -bash-4.1$ hdfs dfs -chown -R cloudera:cloudera /hdp /user/cloudera
         -bash-4.1$ exit
 
-4. Clone the Schedoscope git repository:
+5. The Schedoscope git repository has been already cloned in /home/cloudera/schedoscope.
 
-         [cloudera@quickstart ~]$ cd ~
-         [cloudera@quickstart ~]$ git clone https://github.com/ottogroup/schedoscope.git
 
-5. Go into directory `schedoscope` and build the project:
+5. Go into the directory `schedoscope` and build the project:
 
          [cloudera@quickstart ~]$ cd ~/schedoscope
-         [cloudera@quickstart schedoscope]$ SPARK_HOME="/opt/cloudera/parcels/SPARK2/lib/spark2" MAVEN_OPTS="-Xmx1G" mvn install -DskipTests
+         [cloudera@quickstart schedoscope]$ MAVEN_OPTS="-Xmx1G" mvn install -DskipTests
 
 
 ## Watching Schedoscope work
